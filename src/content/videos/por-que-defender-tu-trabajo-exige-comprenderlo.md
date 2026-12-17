@@ -23,9 +23,9 @@ tags:
 level: intermediate
 language: es
 publicationDate: 2026-12-17
-lastReviewDate: null
+lastReviewDate: 2026-12-17
 featured: false
-status: draft
+status: published
 thumbnail: images/videos/W8waT8Hdf28.jpg
 aiAssisted: true
 aiDisclosure: >-

@@ -21,9 +21,9 @@ tags:
 level: intermediate
 language: es
 publicationDate: 2026-12-17
-lastReviewDate: null
+lastReviewDate: 2026-12-17
 featured: true
-status: draft
+status: published
 thumbnail: images/videos/VS1Zz3ds704.jpg
 aiAssisted: true
 aiDisclosure: >-

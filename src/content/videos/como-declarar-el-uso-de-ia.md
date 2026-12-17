@@ -21,9 +21,9 @@ tags:
 level: basic
 language: es
 publicationDate: 2026-12-17
-lastReviewDate: null
+lastReviewDate: 2026-12-17
 featured: true
-status: draft
+status: published
 thumbnail: images/videos/pA9FNE6LO0U.jpg
 aiAssisted: true
 aiDisclosure: >-

@@ -20,9 +20,9 @@ tags:
 level: basic
 language: es
 publicationDate: 2026-12-17
-lastReviewDate: null
+lastReviewDate: 2026-12-17
 featured: false
-status: draft
+status: published
 thumbnail: images/videos/Beb6c0LU0-E.jpg
 aiAssisted: true
 aiDisclosure: >-

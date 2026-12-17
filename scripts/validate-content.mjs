@@ -208,10 +208,6 @@ if (videoFiles.length < 30) {
   errors.push(`Se esperaban al menos 30 propuestas editoriales; hay ${videoFiles.length}.`);
 }
 
-if (draftSlugs.length < 30) {
-  errors.push(`Se esperaban al menos 30 borradores; hay ${draftSlugs.length}.`);
-}
-
 if (warnings.length > 0) {
   for (const warning of warnings) {
     console.warn(`Aviso: ${warning}`);
