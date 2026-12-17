@@ -1,0 +1,87 @@
+---
+import { comingSoonLabel, privacyNotice } from '../config/site';
+import { getProvider } from '../providers/registry';
+import type { VideoEntry } from '../utils/content';
+import { isComingSoon } from '../utils/video-status';
+import { formatDuration } from '../utils/format';
+import { withBase } from '../utils/url';
+
+interface Props {
+  video: VideoEntry;
+}
+
+const { video } = Astro.props;
+const provider = getProvider(video.data.provider);
+const embedUrl = provider?.getEmbedUrl(video.data) ?? null;
+const externalUrl = provider?.getExternalUrl(video.data) ?? null;
+const thumbnail = video.data.thumbnail
+  ? withBase(video.data.thumbnail)
+  : withBase('/images/videos/placeholder.svg');
+const comingSoon = isComingSoon(video.data);
+const isExternal = !comingSoon && Boolean(embedUrl || externalUrl);
+---
+
+<div
+  class="video-player"
+  data-video-player
+  data-embed-url={embedUrl ?? ''}
+  data-external-url={externalUrl ?? ''}
+  data-render-kind={provider?.renderKind ?? ''}
+  data-title={video.data.title}
+  data-poster={thumbnail}
+>
+  <div class="video-player__facade" data-player-facade>
+    <img src={thumbnail} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    <div class="video-player__facade-content">
+      {embedUrl ? (
+        <>
+          <button
+            class="video-player__play"
+            type="button"
+            data-load-player
+            aria-label={`Cargar reproductor de ${video.data.title}`}
+          >
+            <span aria-hidden="true">▶</span>
+          </button>
+          <p>
+            Reproducir vídeo ({provider?.label ?? video.data.provider}) ·{' '}
+            {formatDuration(video.data.durationSeconds)}
+          </p>
+          <p>El reproductor se cargará después de tu acción.</p>
+        </>
+      ) : (
+        <p>
+          {comingSoon
+            ? `${comingSoonLabel}.`
+            : 'El reproductor estará disponible cuando el vídeo se publique.'}
+        </p>
+      )}
+    </div>
+  </div>
+
+  {isExternal && <p class="video-player__notice">{privacyNotice}</p>}
+
+  <div class="video-player__links">
+    {externalUrl && (
+      <a href={externalUrl} target="_blank" rel="noopener noreferrer">
+        Ver en {provider?.label ?? 'el proveedor original'}
+      </a>
+    )}
+    <a href="#transcripcion">Ir a la transcripción</a>
+  </div>
+
+  {embedUrl && (
+    <noscript>
+      <p class="notice">
+        El reproductor integrado requiere JavaScript. Puedes acceder al vídeo mediante el enlace
+        externo y consultar la transcripción en esta página.
+      </p>
+    </noscript>
+  )}
+</div>
+
+<script>
+  import { initVideoPlayersOnReady } from '../scripts/video-player';
+
+  initVideoPlayersOnReady();
+</script>

@@ -1,0 +1,139 @@
+---
+import {
+  durationBuckets,
+  languageLabels,
+  levels,
+  searchPlaceholder,
+  supportedLanguages,
+} from '../config/site';
+import { getAudiences, getCategories, getCategoryGroups } from '../utils/content';
+import { withBase } from '../utils/url';
+
+interface Props {
+  variant?: 'hero' | 'catalog';
+}
+
+const { variant = 'hero' } = Astro.props;
+const isCatalog = variant === 'catalog';
+const [audiences, categories, groups] = await Promise.all([
+  getAudiences(),
+  getCategories(),
+  getCategoryGroups(),
+]);
+const categoriesByGroup = groups.map((group) => ({
+  group,
+  categories: categories.filter((category) => category.data.group.id === group.id),
+}));
+---
+
+<form
+  class:list={['search-form', { 'search-form--hero': !isCatalog }]}
+  action={withBase('/videos/')}
+  method="get"
+  role="search"
+  aria-label="Buscar vídeos"
+  data-search-form={isCatalog ? '' : undefined}
+>
+  <div class="field">
+    <label for={isCatalog ? 'catalogo-q' : 'inicio-q'}>Buscar</label>
+    <input
+      id={isCatalog ? 'catalogo-q' : 'inicio-q'}
+      type="search"
+      name="q"
+      placeholder={searchPlaceholder}
+      autocomplete="off"
+    />
+  </div>
+
+  {isCatalog && (
+    <>
+      <div class="search-form__row">
+        <div class="field">
+          <label for="filtro-audiencia">Colectivo</label>
+          <select id="filtro-audiencia" name="audiencia">
+            <option value="">Todos</option>
+            {audiences.map((audience) => (
+              <option value={audience.id}>{audience.data.name}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="">Todas</option>
+            {categoriesByGroup.map(({ group, categories: groupCategories }) => (
+              <optgroup label={group.data.name}>
+                {groupCategories.map((category) => (
+                  <option value={category.id}>{category.data.name}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-nivel">Nivel</label>
+          <select id="filtro-nivel" name="nivel">
+            <option value="">Todos</option>
+            {Object.entries(levels).map(([value, label]) => (
+              <option value={value}>{label}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-duracion">Duración</label>
+          <select id="filtro-duracion" name="duracion">
+            <option value="">Todas</option>
+            {durationBuckets.map((bucket) => (
+              <option value={bucket.id}>{bucket.label}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-idioma">Idioma</label>
+          <select id="filtro-idioma" name="idioma">
+            <option value="">Todos</option>
+            {supportedLanguages.map((language) => (
+              <option value={language}>{languageLabels[language] ?? language}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-orden">Ordenar por</label>
+          <select id="filtro-orden" name="orden">
+            <option value="date-desc">Fecha, más recientes</option>
+            <option value="title-asc">Título, A-Z</option>
+            <option value="duration-asc">Duración, menor primero</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-form__actions">
+        <button class="button button--primary" type="submit">
+          Aplicar filtros
+        </button>
+        <button class="button button--ghost" type="button" data-search-reset>
+          Limpiar filtros
+        </button>
+        <p class="search-status" data-search-status aria-live="polite"></p>
+      </div>
+      <noscript>
+        <p class="notice">
+          La búsqueda dinámica requiere JavaScript. El catálogo completo está disponible más abajo.
+        </p>
+      </noscript>
+    </>
+  )}
+
+  {!isCatalog && (
+    <div class="search-form__actions">
+      <button class="button button--primary" type="submit">
+        Buscar en el catálogo
+      </button>
+    </div>
+  )}
+</form>
+
+{isCatalog && <script>
+  import { initSearch } from '../scripts/search';
+
+  initSearch();
+</script>}

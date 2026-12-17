@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import {
+  getCategories,
+  getCategoryGroups,
+  getTaxonomyMaps,
+  getVideosByCategory,
+  type CategoryEntry,
+  type CategoryGroupEntry,
+} from '../../utils/content';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const [categories, groups] = await Promise.all([getCategories(), getCategoryGroups()]);
+  const groupsById = new Map(groups.map((group) => [group.id, group]));
+
+  return categories.map((category) => ({
+    params: { category: category.id },
+    props: {
+      category,
+      group: groupsById.get(category.data.group.id) ?? groups[0],
+    },
+  }));
+}
+
+interface Props {
+  category: CategoryEntry;
+  group: CategoryGroupEntry;
+}
+
+const { category, group } = Astro.props;
+const [videos, maps] = await Promise.all([getVideosByCategory(category.id), getTaxonomyMaps()]);
+---
+
+<BaseLayout
+  title={category.data.name}
+  description={`Vídeos de microformación sobre ${category.data.name.toLowerCase()}.`}
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Temáticas', href: '/tematicas/' },
+      { label: group.data.name, href: `/tematicas/${group.id}/` },
+      { label: category.data.name },
+    ]}
+  />
+
+  <header class="stack">
+    <p class="hero__eyebrow">{group.data.name}</p>
+    <h1>{category.data.name}</h1>
+    <p>{category.data.description}</p>
+    <p>
+      <a href={withBase(`/tematicas/${group.id}/`)}>Ver el grupo {group.data.name}</a>
+      {' · '}
+      <a href={withBase('/tematicas/')}>Ver todas las temáticas</a>
+    </p>
+  </header>
+
+  <VideoGrid
+    videos={videos}
+    maps={maps}
+    emptyMessage={`Todavía no hay vídeos publicados sobre ${category.data.name.toLowerCase()}.`}
+  />
+</BaseLayout>

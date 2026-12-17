@@ -1,0 +1,32 @@
+---
+import EmptyState from './EmptyState.astro';
+import VideoCard from './VideoCard.astro';
+import type { VideoEntry } from '../utils/content';
+import { videoAudienceNames, videoCategoryNames, type TaxonomyMaps } from '../utils/content';
+import { emptyCatalogNotice } from '../config/site';
+
+interface Props {
+  videos: VideoEntry[];
+  maps: TaxonomyMaps;
+  emptyMessage?: string;
+  id?: string;
+}
+
+const { videos, maps, emptyMessage = emptyCatalogNotice, id = 'catalogo-videos' } = Astro.props;
+---
+
+{videos.length === 0 ? (
+  <EmptyState message={emptyMessage} />
+) : (
+  <ul class="video-grid" id={id} data-video-grid>
+    {videos.map((video) => (
+      <li class="video-grid__item" data-slug={video.data.slug}>
+        <VideoCard
+          video={video}
+          audienceNames={videoAudienceNames(video, maps)}
+          categoryNames={videoCategoryNames(video, maps)}
+        />
+      </li>
+    ))}
+  </ul>
+)}

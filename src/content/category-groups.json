@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fundamentos",
+    "name": "Fundamentos",
+    "description": "Conceptos básicos para comprender qué es la inteligencia artificial y qué puede hacer.",
+    "order": 10
+  },
+  {
+    "id": "uso-ia",
+    "name": "Uso de la inteligencia artificial",
+    "description": "Buenas prácticas, herramientas y criterios para utilizar la IA de forma responsable.",
+    "order": 20
+  },
+  {
+    "id": "ia-universidad",
+    "name": "Inteligencia artificial en la Universidad",
+    "description": "Aplicaciones y consideraciones de la IA en docencia, investigación, aprendizaje y gestión.",
+    "order": 30
+  },
+  {
+    "id": "seguridad-gobernanza",
+    "name": "Seguridad y gobernanza",
+    "description": "Privacidad, protección de datos, ética, regulación y supervisión humana.",
+    "order": 40
+  },
+  {
+    "id": "soberania-digital",
+    "name": "Soberanía digital",
+    "description": "Modelos locales, pesos abiertos, infraestructuras propias e independencia tecnológica.",
+    "order": 50
+  },
+  {
+    "id": "ia-agentica",
+    "name": "Inteligencia artificial agéntica",
+    "description": "Agentes, sistemas multiagente, permisos, autonomía y riesgos asociados.",
+    "order": 60
+  }
+]

@@ -1,0 +1,101 @@
+# ==================================================
+# Dependencias
+# ==================================================
+node_modules/
+.opencode/node_modules/
+
+# ==================================================
+# Astro y artefactos de compilación
+# ==================================================
+dist/
+.astro/
+.output/
+.vercel/
+.netlify/
+
+# ==================================================
+# Pruebas e informes de calidad
+# ==================================================
+playwright-report/
+playwright/.cache/
+blob-report/
+test-results/
+coverage/
+.nyc_output/
+reports/
+
+# ==================================================
+# Seguridad e informes generados
+# ==================================================
+sbom.cdx.json
+reports/generated/
+*.tsbuildinfo
+*.log
+
+# ==================================================
+# Variables de entorno, credenciales y claves
+# ==================================================
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+
+# ==================================================
+# Cachés y archivos temporales
+# ==================================================
+.cache/
+.tmp/
+tmp/
+temp/
+*.local
+*.bak
+*.orig
+*.rej
+
+# ==================================================
+# Sistema operativo y editores
+# ==================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.history/
+.fleet/
+*.swp
+*.swo
+*~
+
+# ==================================================
+# Configuración local de opencode (no versionar)
+# ==================================================
+.opencode/package.json
+.opencode/package-lock.json
+.opencode/bun.lock
+
+# ==================================================
+# Desarrollo local y artefactos temporales
+# ==================================================
+estado_tree.md
+local/
+private/
+
+# ==================================================
+# Contenidos editoriales privados
+# ==================================================
+editorial/private/
+editorial/drafts/
+editorial/internal/
+
+# ==================================================
+# Documentación interna o privada
+# ==================================================
+docs/internal/
+docs/private/

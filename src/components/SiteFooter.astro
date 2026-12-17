@@ -1,0 +1,104 @@
+---
+import { aiGenerationNotice } from '../config/site';
+import {
+  footerColumns,
+  footerLogos,
+  institutionalContact,
+  legalLinks,
+  socialLinks,
+} from '../config/institutional';
+import { withBase } from '../utils/url';
+---
+
+<footer class="site-footer">
+  <div class="footer-services">
+    <div class="footer-services-inner">
+      {footerColumns.map((column) => (
+        <div class="footer-col">
+          <h2>
+            {column.title}
+            <img
+              src={withBase(column.icon)}
+              alt=""
+              width="42"
+              height="42"
+              loading="lazy"
+              decoding="async"
+            />
+          </h2>
+          <ul>
+            {column.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="footer-meta">
+    <div class="footer-meta-inner">
+      <div class="footer-social">
+        <div class="follow-us">
+          <span>Síguenos</span>
+          <div class="socicons">
+            {socialLinks.map((link) => (
+              <a
+                class={`socicon-btn socicon-${link.icon}`}
+                href={link.href}
+                aria-label={link.label}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <p>Teléfono: {institutionalContact.phone}</p>
+        <a href={institutionalContact.contactUrl}>Contacto</a>
+        <a href={withBase('/')}>Inicio</a>
+        <a href={`mailto:${institutionalContact.email}`}>{institutionalContact.email}</a>
+        <a href={institutionalContact.portalUrl}>Portal IAyGdD</a>
+      </div>
+      <div class="footer-legal">
+        <img
+          src={withBase('/images/branding/escudo-ule.svg')}
+          alt="Escudo de la Universidad de León"
+          width="154"
+          height="76"
+          loading="lazy"
+          decoding="async"
+        />
+        <ul>
+          <li>
+            <a href={legalLinks.avisoLegal.href}>{legalLinks.avisoLegal.label}</a> ·{' '}
+            <a href={legalLinks.politicaPrivacidad.href}>{legalLinks.politicaPrivacidad.label}</a>
+          </li>
+          <li>
+            <a href={legalLinks.mapaWeb.href}>{legalLinks.mapaWeb.label}</a>
+          </li>
+          <li>© Universidad de León</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-project">
+      <nav aria-label="Enlaces del proyecto">
+        <a href={withBase('/videos/')}>Vídeos</a>
+        <a href={withBase('/colectivos/')}>Colectivos</a>
+        <a href={withBase('/tematicas/')}>Temáticas</a>
+        <a href={withBase('/guias/')}>Guías</a>
+      </nav>
+      <p class="footer-ai-note">{aiGenerationNotice}</p>
+    </div>
+  </div>
+
+  <div class="footer-logos">
+    {footerLogos.map((logo) => (
+      <a href={logo.href} aria-label={logo.label}>
+        <img src={withBase(logo.image)} alt={logo.label} loading="lazy" decoding="async" />
+      </a>
+    ))}
+  </div>
+</footer>

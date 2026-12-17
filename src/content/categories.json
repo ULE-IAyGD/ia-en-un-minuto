@@ -1,0 +1,261 @@
+[
+  {
+    "id": "inteligencia-artificial",
+    "name": "Inteligencia artificial",
+    "description": "Qué es y qué no es la inteligencia artificial.",
+    "group": "fundamentos",
+    "order": 10
+  },
+  {
+    "id": "ia-generativa",
+    "name": "Inteligencia artificial generativa",
+    "description": "Modelos que generan texto, imagen, audio u otros contenidos.",
+    "group": "fundamentos",
+    "order": 20
+  },
+  {
+    "id": "modelos-de-lenguaje",
+    "name": "Modelos de lenguaje",
+    "description": "Cómo funcionan los modelos de lenguaje y qué implicaciones tienen.",
+    "group": "fundamentos",
+    "order": 30
+  },
+  {
+    "id": "capacidades-limitaciones",
+    "name": "Capacidades y limitaciones",
+    "description": "Qué puede y qué no puede hacer la IA, y por qué.",
+    "group": "fundamentos",
+    "order": 40
+  },
+  {
+    "id": "ingenieria-de-prompts",
+    "name": "Ingeniería de prompts",
+    "description": "Cómo formular instrucciones claras y útiles.",
+    "group": "uso-ia",
+    "order": 10
+  },
+  {
+    "id": "herramientas",
+    "name": "Herramientas",
+    "description": "Herramientas de IA y criterios para elegirlas.",
+    "group": "uso-ia",
+    "order": 20
+  },
+  {
+    "id": "productividad",
+    "name": "Productividad",
+    "description": "Uso de la IA para apoyar tareas cotidianas sin perder control.",
+    "group": "uso-ia",
+    "order": 30
+  },
+  {
+    "id": "automatizacion",
+    "name": "Automatización",
+    "description": "Automatización de tareas repetitivas con supervisión humana.",
+    "group": "uso-ia",
+    "order": 40
+  },
+  {
+    "id": "pensamiento-critico",
+    "name": "Pensamiento crítico",
+    "description": "Evaluar respuestas, sesgos y límites de la IA.",
+    "group": "uso-ia",
+    "order": 50
+  },
+  {
+    "id": "verificacion-informacion",
+    "name": "Verificación de información",
+    "description": "Comprobar datos, fuentes y afirmaciones generadas por IA.",
+    "group": "uso-ia",
+    "order": 60
+  },
+  {
+    "id": "docencia",
+    "name": "Docencia",
+    "description": "Uso de la IA en la enseñanza universitaria.",
+    "group": "ia-universidad",
+    "order": 10
+  },
+  {
+    "id": "investigacion",
+    "name": "Investigación",
+    "description": "Oportunidades y cautelas de la IA en la investigación.",
+    "group": "ia-universidad",
+    "order": 20
+  },
+  {
+    "id": "aprendizaje",
+    "name": "Aprendizaje",
+    "description": "Apoyo al aprendizaje del estudiantado con IA.",
+    "group": "ia-universidad",
+    "order": 30
+  },
+  {
+    "id": "gestion-universitaria",
+    "name": "Gestión universitaria",
+    "description": "Aplicaciones de la IA en gestión y administración.",
+    "group": "ia-universidad",
+    "order": 40
+  },
+  {
+    "id": "evaluacion",
+    "name": "Evaluación",
+    "description": "Criterios para evaluar con IA y frente a la IA.",
+    "group": "ia-universidad",
+    "order": 50
+  },
+  {
+    "id": "integridad-academica",
+    "name": "Integridad académica",
+    "description": "Uso honesto y transparente de la IA en la universidad.",
+    "group": "ia-universidad",
+    "order": 60
+  },
+  {
+    "id": "seguridad",
+    "name": "Seguridad",
+    "description": "Riesgos de seguridad al utilizar servicios de IA.",
+    "group": "seguridad-gobernanza",
+    "order": 10
+  },
+  {
+    "id": "privacidad",
+    "name": "Privacidad",
+    "description": "Protección de la privacidad en el uso de la IA.",
+    "group": "seguridad-gobernanza",
+    "order": 20
+  },
+  {
+    "id": "proteccion-de-datos",
+    "name": "Protección de datos",
+    "description": "Datos personales y obligaciones asociadas.",
+    "group": "seguridad-gobernanza",
+    "order": 30
+  },
+  {
+    "id": "etica",
+    "name": "Ética",
+    "description": "Sesgos, equidad y consecuencias del uso de la IA.",
+    "group": "seguridad-gobernanza",
+    "order": 40
+  },
+  {
+    "id": "regulacion",
+    "name": "Regulación",
+    "description": "Normativa aplicable a la inteligencia artificial.",
+    "group": "seguridad-gobernanza",
+    "order": 50
+  },
+  {
+    "id": "reglamento-ia",
+    "name": "Reglamento Europeo de Inteligencia Artificial",
+    "description": "Aspectos clave del Reglamento Europeo de IA.",
+    "group": "seguridad-gobernanza",
+    "order": 60
+  },
+  {
+    "id": "transparencia",
+    "name": "Transparencia",
+    "description": "Informar sobre el uso y las limitaciones de la IA.",
+    "group": "seguridad-gobernanza",
+    "order": 70
+  },
+  {
+    "id": "supervision-humana",
+    "name": "Supervisión humana",
+    "description": "Mantener el control humano sobre las decisiones asistidas por IA.",
+    "group": "seguridad-gobernanza",
+    "order": 80
+  },
+  {
+    "id": "gobierno-del-dato",
+    "name": "Gobierno del dato",
+    "description": "Calidad, procedencia y uso responsable de los datos.",
+    "group": "seguridad-gobernanza",
+    "order": 90
+  },
+  {
+    "id": "ia-soberana",
+    "name": "IA soberana",
+    "description": "Capacidad institucional para decidir sobre infraestructura y modelos.",
+    "group": "soberania-digital",
+    "order": 10
+  },
+  {
+    "id": "modelos-locales",
+    "name": "Modelos locales",
+    "description": "Ejecución de modelos en infraestructura propia.",
+    "group": "soberania-digital",
+    "order": 20
+  },
+  {
+    "id": "modelos-pesos-abiertos",
+    "name": "Modelos de pesos abiertos",
+    "description": "Modelos cuyo acceso y condiciones permiten su reutilización.",
+    "group": "soberania-digital",
+    "order": 30
+  },
+  {
+    "id": "infraestructuras-propias",
+    "name": "Infraestructuras propias",
+    "description": "Capacidad técnica y organizativa para alojar servicios de IA.",
+    "group": "soberania-digital",
+    "order": 40
+  },
+  {
+    "id": "independencia-tecnologica",
+    "name": "Independencia tecnológica",
+    "description": "Reducir dependencias externas y preservar la autonomía institucional.",
+    "group": "soberania-digital",
+    "order": 50
+  },
+  {
+    "id": "agentes-ia",
+    "name": "Agentes de inteligencia artificial",
+    "description": "Sistemas que pueden ejecutar acciones con cierto grado de autonomía.",
+    "group": "ia-agentica",
+    "order": 10
+  },
+  {
+    "id": "sistemas-multiagente",
+    "name": "Sistemas multiagente",
+    "description": "Coordinación de varios agentes para resolver tareas.",
+    "group": "ia-agentica",
+    "order": 20
+  },
+  {
+    "id": "herramientas-permisos",
+    "name": "Herramientas y permisos",
+    "description": "Acceso de los agentes a herramientas, datos y acciones.",
+    "group": "ia-agentica",
+    "order": 30
+  },
+  {
+    "id": "automatizacion-agentes",
+    "name": "Automatización mediante agentes",
+    "description": "Automatización de flujos con agentes y controles.",
+    "group": "ia-agentica",
+    "order": 40
+  },
+  {
+    "id": "riesgos-autonomia",
+    "name": "Riesgos de la autonomía",
+    "description": "Errores, efectos no deseados y límites de la autonomía.",
+    "group": "ia-agentica",
+    "order": 50
+  },
+  {
+    "id": "supervision-humana-agentes",
+    "name": "Supervisión humana de agentes",
+    "description": "Control, trazabilidad y revisión de las acciones de los agentes.",
+    "group": "ia-agentica",
+    "order": 60
+  },
+  {
+    "id": "seguridad-agentes",
+    "name": "Seguridad de agentes",
+    "description": "Protección frente a acciones no autorizadas o comprometidas.",
+    "group": "ia-agentica",
+    "order": 70
+  }
+]

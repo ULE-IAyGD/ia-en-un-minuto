@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TaxonomyCard from '../../components/TaxonomyCard.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import {
+  categoryUrl,
+  getCategories,
+  getCategoryGroups,
+  getTaxonomyMaps,
+  getVideosByGroup,
+  type CategoryGroupEntry,
+} from '../../utils/content';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const groups = await getCategoryGroups();
+  return groups.map((group) => ({
+    params: { group: group.id },
+    props: { group },
+  }));
+}
+
+interface Props {
+  group: CategoryGroupEntry;
+}
+
+const { group } = Astro.props;
+const [categories, videos, maps] = await Promise.all([
+  getCategories(),
+  getVideosByGroup(group.id),
+  getTaxonomyMaps(),
+]);
+const groupCategories = categories.filter((category) => category.data.group.id === group.id);
+const countFor = (categoryId: string) =>
+  videos.filter((video) => video.data.categories.some((category) => category.id === categoryId))
+    .length;
+---
+
+<BaseLayout
+  title={group.data.name}
+  description={`Vídeos de microformación sobre ${group.data.name.toLowerCase()}.`}
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Temáticas', href: '/tematicas/' },
+      { label: group.data.name },
+    ]}
+  />
+
+  <header class="stack">
+    <h1>{group.data.name}</h1>
+    <p>{group.data.description}</p>
+    <p>
+      <a href={withBase('/tematicas/')}>Ver todas las temáticas</a>
+    </p>
+  </header>
+
+  <section class="section" aria-labelledby="titulo-categorias">
+    <h2 id="titulo-categorias">Categorías del grupo</h2>
+    <ul class="taxonomy-grid">
+      {groupCategories.map((category) => (
+        <li>
+          <TaxonomyCard
+            title={category.data.name}
+            description={category.data.description}
+            href={categoryUrl(category)}
+            count={countFor(category.id)}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-videos-grupo">
+    <h2 id="titulo-videos-grupo">Vídeos del grupo</h2>
+    <VideoGrid
+      videos={videos}
+      maps={maps}
+      emptyMessage={`Todavía no hay vídeos publicados en ${group.data.name.toLowerCase()}.`}
+    />
+  </section>
+</BaseLayout>

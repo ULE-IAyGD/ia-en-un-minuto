@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Miniatura provisional">
+  <rect width="1280" height="720" fill="#0b2a4a" />
+  <circle cx="640" cy="330" r="88" fill="none" stroke="#e7c66a" stroke-width="8" />
+  <path d="M616 288v84l70-42z" fill="#e7c66a" />
+  <text x="640" y="470" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="34">
+    Miniatura pendiente
+  </text>
+  <text x="640" y="520" text-anchor="middle" fill="#c7d3e0" font-family="Arial, sans-serif" font-size="24">
+    IA en un minuto
+  </text>
+</svg>

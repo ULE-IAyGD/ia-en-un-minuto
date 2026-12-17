@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/EmptyState.astro';
+import SearchControls from '../components/SearchControls.astro';
+import TaxonomyCard from '../components/TaxonomyCard.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+import { project } from '../config/project';
+import { emptyCatalogNotice } from '../config/site';
+import {
+  audienceUrl,
+  getAudiences,
+  getCategories,
+  getCategoryGroups,
+  getFeaturedVideos,
+  getLatestVideos,
+  getListedVideos,
+  getTaxonomyMaps,
+  groupUrl,
+} from '../utils/content';
+import { withBase } from '../utils/url';
+
+const [featured, latest, audiences, groups, categories, listed, maps] = await Promise.all([
+  getFeaturedVideos(3),
+  getLatestVideos(6),
+  getAudiences(),
+  getCategoryGroups(),
+  getCategories(),
+  getListedVideos(),
+  getTaxonomyMaps(),
+]);
+
+const audienceCount = (id: string) =>
+  listed.filter((video) => video.data.audiences.some((audience) => audience.id === id)).length;
+const groupCount = (groupId: string) => {
+  const categoryIds = new Set(
+    categories
+      .filter((category) => category.data.group.id === groupId)
+      .map((category) => category.id),
+  );
+  return listed.filter((video) =>
+    video.data.categories.some((category) => categoryIds.has(category.id)),
+  ).length;
+};
+
+const presentation =
+  'IA en la ULE en un minuto es una iniciativa del Área de Inteligencia Artificial y Gobierno del Dato de la Universidad de León orientada a acercar la inteligencia artificial a la comunidad universitaria mediante pequeñas píldoras formativas. Cada vídeo aborda una idea, concepto, recomendación o buena práctica, favoreciendo un uso crítico, responsable, seguro y autónomo de estas tecnologías.';
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="titulo-principal">
+    <p class="hero__eyebrow">{project.responsibleUnit}</p>
+    <h1 id="titulo-principal">{project.name}</h1>
+    <p class="hero__subtitle">{project.subtitle}</p>
+    <p>{presentation}</p>
+    <div class="hero__actions">
+      <a class="button button--primary" href={withBase('/videos/')}>
+        Explorar el catálogo
+      </a>
+      <a class="button button--secondary" href={withBase('/colectivos/')}>
+        Acceso por colectivos
+      </a>
+    </div>
+  </section>
+
+  <section class="search-panel" aria-labelledby="titulo-buscador">
+    <h2 id="titulo-buscador">Encuentra una píldora formativa</h2>
+    <SearchControls />
+  </section>
+
+  {featured.length > 0 && (
+    <section class="section" aria-labelledby="titulo-destacados">
+      <div class="section__header">
+        <h2 id="titulo-destacados">Vídeos destacados</h2>
+        <a href={withBase('/videos/')}>Ver todo el catálogo</a>
+      </div>
+      <VideoGrid videos={featured} maps={maps} />
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="titulo-ultimos">
+    <div class="section__header">
+      <h2 id="titulo-ultimos">Últimas incorporaciones</h2>
+      <a href={withBase('/videos/')}>Ver todo el catálogo</a>
+    </div>
+    {latest.length > 0 ? (
+      <VideoGrid videos={latest} maps={maps} />
+    ) : (
+      <EmptyState message={emptyCatalogNotice} />
+    )}
+  </section>
+
+  <section class="section" aria-labelledby="titulo-colectivos">
+    <div class="section__header">
+      <h2 id="titulo-colectivos">Acceso por colectivos</h2>
+      <a href={withBase('/colectivos/')}>Ver todos los colectivos</a>
+    </div>
+    <ul class="taxonomy-grid">
+      {audiences.map((audience) => (
+        <li>
+          <TaxonomyCard
+            title={audience.data.name}
+            description={audience.data.description}
+            href={audienceUrl(audience)}
+            count={audienceCount(audience.id)}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-tematicas">
+    <div class="section__header">
+      <h2 id="titulo-tematicas">Acceso por temáticas</h2>
+      <a href={withBase('/tematicas/')}>Ver todas las temáticas</a>
+    </div>
+    <ul class="taxonomy-grid">
+      {groups.map((group) => (
+        <li>
+          <TaxonomyCard
+            title={group.data.name}
+            description={group.data.description}
+            href={groupUrl(group)}
+            count={groupCount(group.id)}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="titulo-recursos">
+    <h2 id="titulo-recursos">Recursos institucionales</h2>
+    <ul>
+      <li>
+        <a href={withBase('/guias/')}>Guías institucionales</a>
+      </li>
+      <li>
+        <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+          Repositorio público del proyecto
+        </a>
+      </li>
+      <li>
+        <a
+          href={`https://github.com/${project.organization}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Organización {project.organization}
+        </a>
+      </li>
+      <li>
+        <a href={project.institutionalUrl} target="_blank" rel="noopener noreferrer">
+          Web institucional
+        </a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import {
+  getAudiences,
+  getTaxonomyMaps,
+  getVideosByAudience,
+  type AudienceEntry,
+} from '../../utils/content';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const audiences = await getAudiences();
+  return audiences.map((audience) => ({
+    params: { audience: audience.id },
+    props: { audience },
+  }));
+}
+
+interface Props {
+  audience: AudienceEntry;
+}
+
+const { audience } = Astro.props;
+const [videos, maps] = await Promise.all([getVideosByAudience(audience.id), getTaxonomyMaps()]);
+---
+
+<BaseLayout
+  title={audience.data.name}
+  description={`Vídeos de microformación en inteligencia artificial para ${audience.data.name.toLowerCase()}.`}
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Colectivos', href: '/colectivos/' },
+      { label: audience.data.name },
+    ]}
+  />
+
+  <header class="stack">
+    <h1>{audience.data.name}</h1>
+    <p>{audience.data.description}</p>
+    <p>
+      <a href={withBase('/colectivos/')}>Ver todos los colectivos</a>
+    </p>
+  </header>
+
+  <VideoGrid
+    videos={videos}
+    maps={maps}
+    emptyMessage={`Todavía no hay vídeos publicados para ${audience.data.name.toLowerCase()}.`}
+  />
+</BaseLayout>

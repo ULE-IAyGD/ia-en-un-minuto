@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SearchControls from '../../components/SearchControls.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import { getListedVideos, getTaxonomyMaps } from '../../utils/content';
+
+const [videos, maps] = await Promise.all([getListedVideos(), getTaxonomyMaps()]);
+---
+
+<BaseLayout
+  title="Catálogo de vídeos"
+  description="Catálogo de píldoras formativas sobre inteligencia artificial de la Universidad de León."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Vídeos' }]} />
+
+  <header class="stack">
+    <h1>Catálogo de vídeos</h1>
+    <p>
+      Píldoras formativas breves sobre inteligencia artificial para la comunidad universitaria.
+      Busca por título, tema, colectivo o transcripción, y combina los filtros disponibles.
+    </p>
+  </header>
+
+  <section class="search-panel" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Buscador y filtros</h2>
+    <SearchControls variant="catalog" />
+  </section>
+
+  <VideoGrid videos={videos} maps={maps} />
+</BaseLayout>

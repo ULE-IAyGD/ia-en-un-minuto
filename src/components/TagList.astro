@@ -1,0 +1,15 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="badge-list" aria-label="Etiquetas">
+    {tags.map((tag) => (
+      <li class="badge">{tag}</li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { guides } from '../../config/guides';
+import { project } from '../../config/project';
+---
+
+<BaseLayout
+  title="Guías institucionales"
+  description="Guías institucionales de la Universidad de León sobre el uso de la inteligencia artificial."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Guías' }]} />
+
+  <header class="stack">
+    <h1>Guías institucionales</h1>
+    <p>
+      Este espacio reunirá las guías institucionales de la Universidad de León relacionadas con el
+      uso responsable de la inteligencia artificial. No se publicarán enlaces hasta que las URLs y
+      su titularidad estén autorizadas.
+    </p>
+  </header>
+
+  {guides.length > 0 ? (
+    <ul class="taxonomy-grid">
+      {guides.map((guide) => (
+        <li>
+          <article class="taxonomy-card">
+            <h2>{guide.title}</h2>
+            <p>{guide.description}</p>
+            {guide.url ? (
+              <p>
+                <a href={guide.url} target="_blank" rel="noopener noreferrer">
+                  Abrir guía
+                </a>
+              </p>
+            ) : (
+              <p class="badge">Pendiente de publicación</p>
+            )}
+          </article>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <EmptyState
+      title="Guías pendientes de publicación"
+      message="Las guías institucionales se incorporarán cuando estén disponibles y autorizadas."
+    />
+  )}
+
+  <p>
+    Mientras tanto, puedes consultar la
+    <a href={project.institutionalUrl} target="_blank" rel="noopener noreferrer">
+      web institucional
+    </a>
+    del Área de Inteligencia Artificial y Gobierno del Dato.
+  </p>
+</BaseLayout>

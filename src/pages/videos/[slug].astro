@@ -1,0 +1,173 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import TagList from '../../components/TagList.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import { project } from '../../config/project';
+import { comingSoonDurationLabel, comingSoonLabel } from '../../config/site';
+import { isComingSoon } from '../../utils/video-status';
+import {
+  audienceUrl,
+  categoryUrl,
+  getGuidesForVideo,
+  getPublicVideos,
+  getRelatedVideos,
+  getTaxonomyMaps,
+  type VideoEntry,
+} from '../../utils/content';
+import { formatDate, formatDuration, formatLanguage, formatLevel } from '../../utils/format';
+
+export async function getStaticPaths() {
+  const videos = await getPublicVideos();
+  return videos.map((video) => ({
+    params: { slug: video.data.slug },
+    props: { video },
+  }));
+}
+
+interface Props {
+  video: VideoEntry;
+}
+
+const { video } = Astro.props;
+const { Content } = await render(video);
+const maps = await getTaxonomyMaps();
+const related = await getRelatedVideos(video);
+const guides = getGuidesForVideo(video);
+const audienceEntries = video.data.audiences
+  .map((audience) => maps.audiencesById.get(audience.id))
+  .filter((audience) => audience !== undefined);
+const categoryEntries = video.data.categories
+  .map((category) => maps.categoriesById.get(category.id))
+  .filter((category) => category !== undefined);
+const canonical = new URL(Astro.url.pathname, project.site).toString();
+const pageDescription = video.data.description;
+const comingSoon = isComingSoon(video.data);
+---
+
+<BaseLayout title={video.data.title} description={pageDescription}>
+  <Breadcrumbs
+    items={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Vídeos', href: '/videos/' },
+      { label: video.data.title },
+    ]}
+  />
+
+  <article class="video-page">
+    <header class="video-page__header">
+      <p class="hero__eyebrow">
+        Vídeo · {comingSoon ? comingSoonDurationLabel : formatDuration(video.data.durationSeconds)}
+      </p>
+      <h1>{video.data.title}</h1>
+      <p>{video.data.description}</p>
+      <div class="video-page__meta">
+        <span class="badge badge--level">{formatLevel(video.data.level)}</span>
+        <span class="badge">{formatLanguage(video.data.language)}</span>
+        {video.data.publicationDate && (
+          <span>Publicado el {formatDate(video.data.publicationDate)}</span>
+        )}
+        {video.data.lastReviewDate && (
+          <span>Última revisión: {formatDate(video.data.lastReviewDate)}</span>
+        )}
+        {comingSoon && <span class="badge badge--soon">{comingSoonLabel}</span>}
+        {!comingSoon && video.data.status === 'draft' && (
+          <span class="badge badge--draft">Borrador</span>
+        )}
+        {video.data.status === 'archived' && <span class="badge badge--draft">Archivado</span>}
+      </div>
+
+      <ul class="badge-list" aria-label="Colectivos">
+        {audienceEntries.map((audience) => (
+          <li>
+            <a class="badge" href={audienceUrl(audience)}>
+              {audience.data.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="badge-list" aria-label="Categorías">
+        {categoryEntries.map((category) => (
+          <li>
+            <a class="badge badge--accent" href={categoryUrl(category)}>
+              {category.data.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <TagList tags={video.data.tags} />
+
+      <ShareButton url={canonical} title={video.data.title} />
+    </header>
+
+    <VideoPlayer video={video} />
+
+    {comingSoon && (
+      <aside class="notice" aria-label="Aviso de vídeo próximamente">
+        Este vídeo saldrá pronto. La propuesta editorial está pendiente de revisión humana y no se
+        publica en la web de producción.
+      </aside>
+    )}
+    {!comingSoon && video.data.status === 'draft' && (
+      <aside class="notice" aria-label="Aviso de borrador">
+        Borrador visible únicamente en el modo de demostración local. No se publica en la web de
+        producción.
+      </aside>
+    )}
+
+    {video.data.status === 'archived' && (
+      <aside class="notice" aria-label="Aviso de vídeo archivado">
+        Este vídeo está archivado. Se conserva la URL permanente, pero no aparece en el catálogo ni
+        en la búsqueda.
+      </aside>
+    )}
+
+    {video.data.aiAssisted && (
+      <aside class="notice" aria-label="Aviso de elaboración asistida por IA">
+        {video.data.aiDisclosure ??
+          'Este contenido se ha elaborado con asistencia de IA y debe revisarse humanamente antes de su publicación.'}
+      </aside>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {guides.length > 0 && (
+      <section class="section" aria-labelledby="titulo-guias">
+        <h2 id="titulo-guias">Guías institucionales relacionadas</h2>
+        <ul>
+          {guides.map((guide) => (
+            <li>
+              {guide.url ? (
+                <a href={guide.url} target="_blank" rel="noopener noreferrer">
+                  {guide.title}
+                </a>
+              ) : (
+                <span>{guide.title} (pendiente de publicación)</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="section" aria-labelledby="titulo-relacionados">
+        <h2 id="titulo-relacionados">Vídeos relacionados</h2>
+        <VideoGrid videos={related} maps={maps} id="videos-relacionados" />
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<script>
+  import { initHeadingIds } from '../../scripts/headings';
+
+  initHeadingIds();
+</script>

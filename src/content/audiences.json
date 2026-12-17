@@ -1,0 +1,32 @@
+[
+  {
+    "id": "docentes",
+    "name": "Docentes",
+    "description": "Profesorado que quiere incorporar la IA a su docencia con criterios claros.",
+    "order": 10
+  },
+  {
+    "id": "investigadores",
+    "name": "Investigadores",
+    "description": "Personal investigador interesado en el uso responsable de la IA en investigación.",
+    "order": 20
+  },
+  {
+    "id": "estudiantes",
+    "name": "Estudiantes",
+    "description": "Estudiantes que utilizan herramientas de IA en su aprendizaje.",
+    "order": 30
+  },
+  {
+    "id": "ptgas",
+    "name": "Personal técnico, de gestión y de administración y servicios",
+    "description": "Personal que puede aplicar la IA en tareas de gestión, administración y servicios.",
+    "order": 40
+  },
+  {
+    "id": "comunidad-universitaria",
+    "name": "Comunidad universitaria",
+    "description": "Público general de la Universidad de León interesado en comprender la IA.",
+    "order": 50
+  }
+]

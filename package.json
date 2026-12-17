@@ -1,0 +1,49 @@
+{
+  "name": "ia-en-un-minuto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma abierta de microformación en inteligencia artificial de la Universidad de León.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "postbuild": "node scripts/remove-draft-assets.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate:content": "node scripts/validate-content.mjs",
+    "check:dist": "node scripts/check-no-drafts.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "pretest:e2e": "astro dev --host 127.0.0.1 --port 4321 --background && node scripts/wait-for-server.mjs",
+    "test:e2e": "playwright test",
+    "posttest:e2e": "astro dev stop",
+    "sbom": "npm sbom --sbom-format=cyclonedx > sbom.cdx.json"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "astro": "7.5.2",
+    "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.0",
+    "gray-matter": "4.0.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,21 @@
+---
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+---
+
+<div class="share">
+  <button class="button button--ghost" type="button" data-share-url={url} data-share-title={title}>
+    Compartir enlace
+  </button>
+  <span class="visually-hidden" data-share-status aria-live="polite"></span>
+</div>
+
+<script>
+  import { initShareButtonsOnReady } from '../scripts/share';
+
+  initShareButtonsOnReady();
+</script>

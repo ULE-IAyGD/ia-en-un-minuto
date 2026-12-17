@@ -1,0 +1,60 @@
+---
+import { navigation } from '../config/site';
+import { project } from '../config/project';
+import { eurecaLink, secondaryLinks } from '../config/institutional';
+import { withBase } from '../utils/url';
+
+const currentPath = Astro.url.pathname;
+const isCurrent = (href: string) => {
+  const target = withBase(href);
+  if (href === '/') {
+    return currentPath === target;
+  }
+  return currentPath.startsWith(target);
+};
+---
+
+<header class="site-header">
+  <div class="site-topbar">
+    <a class="brand" href={withBase('/')}>
+      <img
+        class="brand-logo"
+        src={withBase('/images/branding/escudo-ule.svg')}
+        alt=""
+        width="154"
+        height="76"
+      />
+      <span class="brand-txt">
+        <strong>{project.name}</strong>
+        <span>
+          {project.responsibleUnit} · {project.institution}
+        </span>
+      </span>
+    </a>
+    <nav class="secondary-links" aria-label="Enlaces institucionales">
+      <a class="eureca-link" href={eurecaLink.href} aria-label={eurecaLink.label}>
+        <img
+          src={withBase(eurecaLink.image)}
+          alt="EURECA-PRO European University"
+          width="245"
+          height="47"
+        />
+      </a>
+      {secondaryLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Navegación principal">
+  <ul>
+    {navigation.map((item) => (
+      <li>
+        <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

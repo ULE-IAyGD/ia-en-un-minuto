@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="Página no encontrada" description="La página solicitada no existe.">
+  <header class="stack">
+    <p class="hero__eyebrow">Error 404</p>
+    <h1>Página no encontrada</h1>
+    <p>La página que buscas no existe o ha cambiado de ubicación.</p>
+  </header>
+
+  <p>
+    <a class="button button--primary" href={withBase('/')}>
+      Volver al inicio
+    </a>
+    <a class="button button--secondary" href={withBase('/videos/')}>
+      Ir al catálogo
+    </a>
+  </p>
+</BaseLayout>

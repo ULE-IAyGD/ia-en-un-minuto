@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TaxonomyCard from '../../components/TaxonomyCard.astro';
+import { audienceUrl, getAudiences, getListedVideos } from '../../utils/content';
+
+const [audiences, listed] = await Promise.all([getAudiences(), getListedVideos()]);
+const countFor = (id: string) =>
+  listed.filter((video) => video.data.audiences.some((audience) => audience.id === id)).length;
+---
+
+<BaseLayout
+  title="Colectivos"
+  description="Acceso a las píldoras formativas por colectivo destinatario."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Colectivos' }]} />
+
+  <header class="stack">
+    <h1>Colectivos</h1>
+    <p>
+      La microformación se organiza también por colectivo destinatario. Un mismo vídeo puede estar
+      dirigido a varios colectivos.
+    </p>
+  </header>
+
+  <ul class="taxonomy-grid">
+    {audiences.map((audience) => (
+      <li>
+        <TaxonomyCard
+          title={audience.data.name}
+          description={audience.data.description}
+          href={audienceUrl(audience)}
+          count={countFor(audience.id)}
+        />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

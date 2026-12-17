@@ -1,0 +1,74 @@
+---
+import type { VideoEntry } from '../utils/content';
+import { videoUrl } from '../utils/content';
+import { isComingSoon } from '../utils/video-status';
+import { comingSoonDurationLabel, comingSoonLabel } from '../config/site';
+import { formatDate, formatDuration, formatLevel } from '../utils/format';
+import { withBase } from '../utils/url';
+import TagList from './TagList.astro';
+
+interface Props {
+  video: VideoEntry;
+  audienceNames: string[];
+  categoryNames: string[];
+}
+
+const { video, audienceNames, categoryNames } = Astro.props;
+const thumbnail = video.data.thumbnail
+  ? withBase(video.data.thumbnail)
+  : withBase('/images/videos/placeholder.svg');
+const url = videoUrl(video);
+const comingSoon = isComingSoon(video.data);
+const dateLabel = comingSoon
+  ? comingSoonLabel
+  : video.data.publicationDate
+    ? formatDate(video.data.publicationDate)
+    : video.data.status === 'draft'
+      ? 'Borrador'
+      : 'Sin fecha';
+---
+
+<article class="video-card">
+  <a class="video-card__thumbnail-link" href={url} tabindex="-1" aria-hidden="true">
+    <img
+      class="video-card__thumbnail"
+      src={thumbnail}
+      alt=""
+      width="640"
+      height="360"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <div class="video-card__body">
+    <h3 class="video-card__title">
+      <a href={url}>{video.data.title}</a>
+    </h3>
+    <p class="video-card__description">{video.data.description}</p>
+    <ul class="badge-list" aria-label="Colectivos">
+      {audienceNames.map((name) => (
+        <li class="badge">{name}</li>
+      ))}
+    </ul>
+    <ul class="badge-list" aria-label="Categorías">
+      {categoryNames.map((name) => (
+        <li class="badge badge--accent">{name}</li>
+      ))}
+    </ul>
+    <TagList tags={video.data.tags} />
+    <p class="video-card__meta">
+      <span>
+        {comingSoon ? comingSoonDurationLabel : formatDuration(video.data.durationSeconds)}
+      </span>
+      <span aria-hidden="true">·</span>
+      <span class="badge badge--level">{formatLevel(video.data.level)}</span>
+      <span aria-hidden="true">·</span>
+      <span>{dateLabel}</span>
+      {comingSoon ? (
+        <span class="badge badge--soon">{comingSoonLabel}</span>
+      ) : (
+        video.data.status === 'draft' && <span class="badge badge--draft">Borrador</span>
+      )}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TaxonomyCard from '../../components/TaxonomyCard.astro';
+import {
+  categoryUrl,
+  getCategories,
+  getCategoryGroups,
+  getListedVideos,
+  groupUrl,
+} from '../../utils/content';
+
+const [groups, categories, listed] = await Promise.all([
+  getCategoryGroups(),
+  getCategories(),
+  getListedVideos(),
+]);
+
+const countForCategories = (categoryIds: Set<string>) =>
+  listed.filter((video) => video.data.categories.some((category) => categoryIds.has(category.id)))
+    .length;
+
+const categoriesForGroup = (groupId: string) =>
+  categories.filter((category) => category.data.group.id === groupId);
+---
+
+<BaseLayout
+  title="Temáticas"
+  description="Acceso a las píldoras formativas por grupos temáticos y categorías."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Temáticas' }]} />
+
+  <header class="stack">
+    <h1>Temáticas</h1>
+    <p>
+      Explora los contenidos por grupos temáticos y por categorías específicas. Las categorías se
+      definen como datos y pueden ampliarse sin modificar los componentes del sitio.
+    </p>
+  </header>
+
+  <section class="section" aria-labelledby="titulo-grupos">
+    <h2 id="titulo-grupos">Grupos temáticos</h2>
+    <ul class="taxonomy-grid">
+      {groups.map((group) => {
+        const groupCategories = categoriesForGroup(group.id);
+        const categoryIds = new Set(groupCategories.map((category) => category.id));
+        return (
+          <li>
+            <TaxonomyCard
+              title={group.data.name}
+              description={group.data.description}
+              href={groupUrl(group)}
+              count={countForCategories(categoryIds)}
+            />
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  {groups.map((group) => {
+    const groupCategories = categoriesForGroup(group.id);
+    return (
+      <section class="section" aria-labelledby={`titulo-grupo-${group.id}`}>
+        <div class="section__header">
+          <h2 id={`titulo-grupo-${group.id}`}>{group.data.name}</h2>
+          <a href={groupUrl(group)}>Ver el grupo</a>
+        </div>
+        <p>{group.data.description}</p>
+        <ul class="taxonomy-grid">
+          {groupCategories.map((category) => (
+            <li>
+              <TaxonomyCard
+                title={category.data.name}
+                description={category.data.description}
+                href={categoryUrl(category)}
+                count={countForCategories(new Set([category.id]))}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</BaseLayout>
