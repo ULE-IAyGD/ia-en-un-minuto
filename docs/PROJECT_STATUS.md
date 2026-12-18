@@ -12,7 +12,7 @@ Se ha generado una primera iteración funcional de la plataforma: sitio estátic
 
 Sobre esa base se ha realizado la preparación para publicación: auditoría inicial, revisión de `.gitignore`, propuesta de licencias, clasificación editorial, exclusión de miniaturas de borradores del artefacto, verificación de enlaces y recursos, actualización del CI y del despliegue, revisión de seguridad/privacidad y actualización documental.
 
-No se ha creado el repositorio remoto, no se ha habilitado GitHub Pages y no se ha publicado ningún contenido. No se ha aplicado ninguna licencia. El branding y los 10 vídeos de YouTube siguen pendientes de autorización de publicación; las transcripciones siguen pendientes. La revisión independiente por `process-auditor` se ha realizado (`process-auditor-review.md`); sus hallazgos REV-01…REV-14 se han corregido o documentado en r02, y la aceptación humana sigue pendiente (HR-0010).
+No se ha creado el repositorio remoto, no se ha habilitado GitHub Pages y no se ha publicado ningún contenido. Se ha adoptado el modelo de licencias diferenciado (Apache-2.0 para código; CC BY 4.0 para contenidos, documentación y materiales metodológicos). El branding y los 10 vídeos de YouTube siguen pendientes de autorización de publicación; las transcripciones siguen pendientes. La revisión independiente por `process-auditor` se ha realizado (`process-auditor-review.md`); sus hallazgos REV-01…REV-14 se han corregido o documentado en r02, y la aceptación humana sigue pendiente (HR-0010).
 
 ## 2. Baseline local
 
@@ -77,7 +77,7 @@ Comprobaciones realizadas el 2026-12-17 mediante API pública y autenticada de s
 
 - Canal institucional, transcripciones revisadas y publicación de los 10 vídeos reales.
 - Validación institucional de los recursos de branding copiados y autorización de publicación.
-- Licencias definitivas.
+- Licencias adoptadas: Apache-2.0 para código y CC BY 4.0 para contenidos, documentación y materiales metodológicos.
 - Repositorio remoto, GitHub Pages y despliegue real.
 - Aceptación humana de la revisión independiente y de las correcciones r02 (la revisión ya se ha realizado).
 - Comprobaciones manuales de accesibilidad con lectores de pantalla y personas usuarias.
@@ -89,7 +89,7 @@ Comprobaciones realizadas el 2026-12-17 mediante API pública y autenticada de s
 
 - Auditoría inicial en `docs/audits/GITHUB_PAGES_INITIAL_AUDIT.md` y expediente de proceso en `docs/audits/github-pages-2026-12-17/`.
 - `.gitignore` ampliado y verificado: dependencias, compilaciones, cachés, informes, SBOM, credenciales, configuración local de `.opencode`, `estado_tree.md` y rutas editoriales privadas; se conservan `package.json`, `package-lock.json`, `src/`, `public/` y `docs/`.
-- Propuesta de licencias diferenciada en `docs/decisions/ADR-0004-licencias-propuestas.md`; no se ha aplicado ninguna licencia y `package.json` mantiene `UNLICENSED`.
+- Licencias adoptadas y documentadas en `docs/decisions/ADR-0004-licencias-propuestas.md`: Apache-2.0 para código y CC BY 4.0 para contenidos, documentación y materiales metodológicos; `package.json` declara `Apache-2.0`.
 - Clasificación de materiales editoriales públicos, pendientes de autorización y privados en `editorial/README.md` y `docs/editorial/README.md`.
 - `scripts/remove-draft-assets.mjs` retira de `dist/` las miniaturas usadas solo por borradores; `check:dist` comprueba slugs y miniaturas.
 - `scripts/check-links.mjs` verifica enlaces, assets, `base`, recursos externos, iframes y `search-index.json`; se ejecuta como `npm run check:links`.
@@ -143,7 +143,7 @@ Comprobaciones realizadas el 2026-12-17 mediante API pública y autenticada de s
 12. `postbuild` retira miniaturas de borradores de `dist/`; `check:dist` lo verifica.
 13. `check:links` verifica rutas y assets bajo `base` y ausencia de recursos externos en el artefacto.
 14. CI con auditoría npm, enlaces y artefactos de informes; despliegue condicionado al CI.
-15. Propuesta de licencias diferenciada, no aplicada hasta autorización institucional.
+15. Licencias adoptadas: Apache-2.0 para código y CC BY 4.0 para contenidos, documentación y materiales metodológicos; branding y recursos de terceros excluidos.
 
 Las decisiones están pendientes de revisión humana; la revisión independiente se ha realizado y sus hallazgos se han corregido o documentado en r02.
 
@@ -156,28 +156,28 @@ Convención de identificadores:
 - `PLAN-D-xx`: decisiones históricas de la Fase 0 (`PROJECT_PLAN.md`).
 - `HR-xxxx`: supervisiones humanas (`HUMAN_REVIEW_LOG.md`).
 
-| ID        | Elemento pendiente                                                 | Responsable                            | Momento                    |
-| --------- | ------------------------------------------------------------------ | -------------------------------------- | -------------------------- |
-| PROJ-D-01 | Revisión y aprobación de la primera iteración.                     | Responsable del proyecto               | Antes de continuar         |
-| PROJ-D-02 | Licencias de código, documentación y materiales educativos.        | Institución                            | Antes de publicación       |
-| PROJ-D-03 | Recursos de branding y validación institucional del logotipo.      | Responsable del proyecto / Universidad | Antes de publicación       |
-| PROJ-D-04 | Creación del repositorio remoto y activación de GitHub Pages.      | Administración de la organización      | Antes de publicación       |
-| PROJ-D-05 | Reutilización del repositorio `.github` de la organización.        | Organización                           | Antes de publicación       |
-| PROJ-D-06 | Canal institucional y autorización de los 10 vídeos de YouTube.    | Responsable del proyecto               | Antes de publicación       |
-| PROJ-D-07 | URLs y titularidad de las guías institucionales.                   | Unidad responsable                     | Antes de publicación       |
-| PROJ-D-08 | Dominio institucional personalizado futuro.                        | Institución                            | Posterior al MVP           |
-| PROJ-D-09 | Política de transparencia sobre elaboración con IA.                | Unidad responsable                     | Antes de publicación       |
-| PROJ-D-10 | Política de vídeos archivados.                                     | Editorial                              | Antes de publicación       |
-| PROJ-D-11 | Alcance de idiomas.                                                | Unidad responsable                     | Antes de publicación       |
-| PROJ-D-12 | Uso de acciones de terceros en GitHub Actions.                     | Seguridad                              | Antes de publicación       |
-| PROJ-D-13 | Analítica y aviso de privacidad.                                   | Unidad responsable / DPO               | Antes de publicación       |
-| PROJ-D-14 | CSP y cabeceras de seguridad en GitHub Pages.                      | Seguridad                              | Antes de publicación       |
-| PROJ-D-15 | Límites de tamaño y alojamiento de vídeos.                         | Editorial                              | Antes de contenidos reales |
-| PROJ-D-16 | Roles de revisión y aprobación editorial.                          | Unidad responsable                     | Antes de publicación       |
-| PROJ-D-17 | Inicialización de Git y primer commit.                             | Responsable del proyecto               | Antes de publicación       |
-| PROJ-D-18 | Aceptación humana de la revisión independiente y correcciones r02. | Responsable del proyecto / humano      | Antes de publicación       |
-| PROJ-D-19 | Política de hosts permitidos para vídeo HTML5.                     | Seguridad / editorial                  | Antes de vídeos HTML5      |
-| PROJ-D-20 | Aprobación final de publicación.                                   | Institución                            | Antes de publicación       |
+| ID        | Elemento pendiente                                                                 | Responsable                            | Momento                    |
+| --------- | ---------------------------------------------------------------------------------- | -------------------------------------- | -------------------------- |
+| PROJ-D-01 | Revisión y aprobación de la primera iteración.                                     | Responsable del proyecto               | Antes de continuar         |
+| PROJ-D-02 | Licencias adoptadas: Apache-2.0 (código) y CC BY 4.0 (contenidos y documentación). | Institución                            | Resuelto                   |
+| PROJ-D-03 | Recursos de branding y validación institucional del logotipo.                      | Responsable del proyecto / Universidad | Antes de publicación       |
+| PROJ-D-04 | Creación del repositorio remoto y activación de GitHub Pages.                      | Administración de la organización      | Antes de publicación       |
+| PROJ-D-05 | Reutilización del repositorio `.github` de la organización.                        | Organización                           | Antes de publicación       |
+| PROJ-D-06 | Canal institucional y autorización de los 10 vídeos de YouTube.                    | Responsable del proyecto               | Antes de publicación       |
+| PROJ-D-07 | URLs y titularidad de las guías institucionales.                                   | Unidad responsable                     | Antes de publicación       |
+| PROJ-D-08 | Dominio institucional personalizado futuro.                                        | Institución                            | Posterior al MVP           |
+| PROJ-D-09 | Política de transparencia sobre elaboración con IA.                                | Unidad responsable                     | Antes de publicación       |
+| PROJ-D-10 | Política de vídeos archivados.                                                     | Editorial                              | Antes de publicación       |
+| PROJ-D-11 | Alcance de idiomas.                                                                | Unidad responsable                     | Antes de publicación       |
+| PROJ-D-12 | Uso de acciones de terceros en GitHub Actions.                                     | Seguridad                              | Antes de publicación       |
+| PROJ-D-13 | Analítica y aviso de privacidad.                                                   | Unidad responsable / DPO               | Antes de publicación       |
+| PROJ-D-14 | CSP y cabeceras de seguridad en GitHub Pages.                                      | Seguridad                              | Antes de publicación       |
+| PROJ-D-15 | Límites de tamaño y alojamiento de vídeos.                                         | Editorial                              | Antes de contenidos reales |
+| PROJ-D-16 | Roles de revisión y aprobación editorial.                                          | Unidad responsable                     | Antes de publicación       |
+| PROJ-D-17 | Inicialización de Git y primer commit.                                             | Responsable del proyecto               | Antes de publicación       |
+| PROJ-D-18 | Aceptación humana de la revisión independiente y correcciones r02.                 | Responsable del proyecto / humano      | Antes de publicación       |
+| PROJ-D-19 | Política de hosts permitidos para vídeo HTML5.                                     | Seguridad / editorial                  | Antes de vídeos HTML5      |
+| PROJ-D-20 | Aprobación final de publicación.                                                   | Institución                            | Antes de publicación       |
 
 ## 9. Riesgos y bloqueos
 
@@ -186,7 +186,7 @@ Convención de identificadores:
 - **Publicación bloqueada** hasta aceptar la revisión independiente y las correcciones r02, completar las revisiones humanas y obtener las autorizaciones institucionales.
 - **Operaciones remotas bloqueadas** hasta autorización expresa.
 - **Contenidos reales bloqueados** hasta disponer de vídeos, identificadores y canal autorizados.
-- **Branding y licencias pendientes**.
+- **Branding pendiente; licencias adoptadas (Apache-2.0 / CC BY 4.0).**
 - **Repositorio Git no inicializado**.
 
 ### 9.2. Riesgos principales
@@ -200,7 +200,7 @@ Convención de identificadores:
 | Privacidad y RGPD.                                     | Fachada, `youtube-nocookie`, sin analítica; documentar limitaciones.                |
 | Accesibilidad incompleta.                              | axe + revisión manual WCAG 2.2 AA; documentar pendientes.                           |
 | Cadena de suministro.                                  | Lockfile, Dependabot, SBOM, `npm audit`, permisos mínimos, SHA pinning.             |
-| Branding y licencias no autorizados.                   | No crear logotipos; no aplicar licencias sin autorización.                          |
+| Branding no autorizado.                                | No crear logotipos; validación institucional pendiente.                             |
 | Contenidos ficticios o exposición de borradores.       | Estado `draft`, campos `null`, validación y revisión editorial.                     |
 | Miniaturas de borradores en `dist/`.                   | `postbuild` + `check:dist`; verificado.                                             |
 | Transcripciones pendientes en los 10 vídeos.           | No se inventan; revisión humana antes de publicar.                                  |
@@ -252,7 +252,7 @@ La auditoría detallada está en `docs/audits/GITHUB_PAGES_INITIAL_AUDIT.md`, `d
 4. Autorizar la inicialización de Git y el primer commit, si procede.
 5. Autorizar la creación del repositorio remoto y la habilitación de Pages.
 6. Revisar transcripciones, títulos, descripciones y miniaturas de los 10 vídeos; decidir su publicación.
-7. Validar institucionalmente el branding, las licencias y las guías institucionales.
+7. Validar institucionalmente el branding y las guías institucionales (licencias ya adoptadas).
 8. Ejecutar el primer CI y el primer despliegue; verificar la URL publicada.
 9. Actualizar la trazabilidad y el estado tras la publicación autorizada.
 

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Plataforma abierta de microformación en inteligencia artificial de la Universidad de León.",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=22.23.4",
     "npm": ">=9.6.5"

@@ -14,7 +14,7 @@ Plataforma abierta de microformación basada en píldoras formativas de aproxima
 - **Despliegue:** configurado en `.github/workflows/deploy.yml`; depende del CI y de la habilitación de Pages con origen **GitHub Actions**.
 - **Contenidos:** 35 propuestas editoriales en estado `draft` (25 propuestas sin vídeo y 10 vídeos de YouTube con identificador, duración y miniatura local). Ningún contenido se publica en producción.
 - **Auditoría:** inicial y final en `docs/audits/`; revisión independiente realizada (`process-auditor-review.md`), hallazgos REV-01…REV-14 corregidos/documentados en r02; aceptación humana pendiente.
-- **Licencias:** propuesta documentada en `docs/decisions/ADR-0004-licencias-propuestas.md`; no se ha aplicado ninguna licencia.
+- **Licencias:** código Apache-2.0; contenidos educativos, documentación y materiales metodológicos CC BY 4.0; branding institucional y recursos de terceros excluidos. Ver `docs/decisions/ADR-0004-licencias-propuestas.md`.
 
 Las insignias de CI y despliegue se activarán cuando exista el repositorio remoto. Hasta entonces, el estado real es el descrito en este apartado.
 
@@ -144,9 +144,20 @@ Consulta `docs/security/README.md` y `SECURITY.md`.
 
 ## Licencias
 
-La selección definitiva de licencias requiere autorización institucional y revisión jurídica. No se ha aplicado ninguna licencia abierta a logotipos, marcas, recursos de terceros o materiales sin titularidad acreditada; `package.json` mantiene `UNLICENSED`.
+El proyecto **IA en la ULE en un minuto** constituye una iniciativa del Área de Inteligencia Artificial y Gobierno del Dato de la Universidad de León orientada a la divulgación, la formación y la transferencia de conocimiento en inteligencia artificial.
 
-La propuesta diferenciada (Apache-2.0/MIT para código, CC BY 4.0 para documentación y CC BY-SA 4.0 para materiales educativos, con exclusión de branding y recursos de terceros) está documentada en `docs/decisions/ADR-0004-licencias-propuestas.md`. Consulta también `docs/decisions/` y `PROJECT_PLAN.md`.
+Con el objetivo de fomentar la colaboración, la reutilización de recursos y la soberanía digital, el proyecto adopta un modelo de licenciamiento diferenciado:
+
+- **Código fuente:** Apache License 2.0 (Apache-2.0).
+- **Contenidos educativos propios, documentación y materiales metodológicos:** Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0), salvo indicación expresa en contrario.
+- **Recursos de terceros:** sujetos a sus respectivas licencias y condiciones de utilización.
+- **Identidad visual institucional:** los escudos, logotipos, marcas y demás elementos identificativos de la Universidad de León quedan excluidos de las licencias anteriores y su utilización está sujeta a la normativa y las autorizaciones correspondientes.
+
+La reutilización del proyecto no implica respaldo, reconocimiento institucional ni vinculación oficial con la Universidad de León.
+
+Se fomenta especialmente la reutilización y adaptación de esta iniciativa por parte de otras universidades, centros educativos, organismos públicos y entidades interesadas en promover el conocimiento y el uso responsable de la inteligencia artificial.
+
+La decisión se documenta en `docs/decisions/ADR-0004-licencias-propuestas.md`. Consulta también `docs/decisions/` y `PROJECT_PLAN.md`. El texto de la licencia de código está en `LICENSE` y el aviso de licencia de contenidos en `LICENSE-CONTENT.md`.
 
 ## Contribuciones
 

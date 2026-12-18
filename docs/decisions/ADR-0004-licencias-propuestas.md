@@ -1,9 +1,22 @@
-# ADR-0004 — Propuesta de licencias diferenciadas para código, documentación y materiales educativos
+# ADR-0004 — Licencias diferenciadas para código, documentación y materiales educativos
 
-- **Estado:** Propuesto (pendiente de revisión jurídica e institucional; no aplicado)
+- **Estado:** Aceptado y aplicado (2026-12-18).
 - **Fecha:** 2026-12-17
 - **Decisores:** responsables del proyecto, asesoría jurídica y autoridad institucional competente.
 - **Relacionado con:** `PROMPT.md` §22, §23, §27; `AGENTS.md` §4, §6, §10; `docs/REQUIREMENTS_TRACEABILITY.md` R-103–R-106.
+
+## Resolución
+
+Con fecha 2026-12-18 el proyecto adopta el siguiente esquema definitivo:
+
+- **Código fuente:** Apache-2.0.
+- **Contenidos educativos propios, documentación y materiales metodológicos:** CC BY 4.0, salvo indicación expresa en contrario.
+- **Recursos de terceros:** sujetos a sus respectivas licencias y condiciones de utilización.
+- **Identidad visual institucional:** escudos, logotipos, marcas y demás elementos identificativos de la Universidad de León excluidos de las licencias anteriores; su utilización queda sujeta a la normativa y las autorizaciones correspondientes.
+
+La reutilización del proyecto no implica respaldo, reconocimiento institucional ni vinculación oficial con la Universidad de León.
+
+Este esquema sustituye la propuesta inicial (que contemplaba Apache-2.0/MIT para código y CC BY-SA 4.0 para materiales educativos). `package.json` declara `"license": "Apache-2.0"`; el texto de la licencia de código está en `LICENSE` y el aviso de licencia de contenidos en `LICENSE-CONTENT.md`.
 
 ## Contexto
 
@@ -11,7 +24,7 @@ El repositorio será público y contiene elementos con titularidades y condicion
 
 `package.json` mantiene `"license": "UNLICENSED"` y no se ha añadido ningún fichero `LICENSE`. Esta ADR es una **propuesta**, no una licencia aplicada.
 
-## Decisión propuesta
+## Propuesta inicial (histórico)
 
 Se propone un esquema de licencias diferenciadas, sujeto a revisión jurídica:
 
@@ -62,7 +75,7 @@ La aplicación efectiva requerirá:
 - La licencia del código no se extiende a los vídeos ni a las marcas.
 - La decisión debe revisarse si cambia el alcance del proyecto o se incorporan nuevos materiales.
 
-## Decisiones pendientes
+## Decisiones pendientes en la propuesta inicial (histórico)
 
 - Aprobación institucional y revisión jurídica de la propuesta.
 - Elección definitiva entre Apache-2.0 y MIT para el código.

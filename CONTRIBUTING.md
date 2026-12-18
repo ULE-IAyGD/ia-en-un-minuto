@@ -68,4 +68,11 @@ No se usan credenciales personales ni tokens almacenados en el repositorio. No s
 
 ## Licencias
 
-La selección de licencias está pendiente de autorización institucional y revisión jurídica. No apliques licencias abiertas a logotipos, marcas, recursos de terceros o materiales sin titularidad acreditada. La propuesta diferenciada está documentada en `docs/decisions/ADR-0004-licencias-propuestas.md`; no se aplicará hasta su aprobación.
+El proyecto adopta un modelo de licenciamiento diferenciado:
+
+- **Código fuente:** Apache License 2.0 (Apache-2.0).
+- **Contenidos educativos propios, documentación y materiales metodológicos:** Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0), salvo indicación expresa en contrario.
+- **Recursos de terceros:** sujetos a sus respectivas licencias y condiciones de utilización.
+- **Identidad visual institucional:** los escudos, logotipos, marcas y demás elementos identificativos de la Universidad de León quedan excluidos de las licencias anteriores y su utilización está sujeta a la normativa y las autorizaciones correspondientes.
+
+Al contribuir, aceptas que tu aportación se incorpore bajo la licencia que corresponda según el tipo de material. No apliques licencias abiertas a logotipos, marcas, recursos de terceros o materiales sin titularidad acreditada. La decisión está documentada en `docs/decisions/ADR-0004-licencias-propuestas.md`. El texto de la licencia de código está en `LICENSE` y el aviso de licencia de contenidos en `LICENSE-CONTENT.md`.
