@@ -20,6 +20,10 @@ test('la cabecera y el pie siguen el estilo institucional de la ULE', async ({ p
     'src',
     /images\/branding\/escudo-ule\.svg$/,
   );
+  await expect(header.locator('.brand-txt strong')).toHaveText(
+    'Inteligencia Artificial y Gobierno del Dato',
+  );
+  await expect(header.locator('.brand-txt > span')).toContainText('Vicerrectorado');
   await expect(header.getByRole('link', { name: /EURECA-PRO/ })).toBeVisible();
   await expect(header.getByRole('link', { name: 'Campus' })).toBeVisible();
   await expect(header.getByRole('link', { name: 'Internacional' })).toBeVisible();

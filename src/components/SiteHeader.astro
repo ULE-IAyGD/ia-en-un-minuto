@@ -1,7 +1,6 @@
 ---
 import { navigation } from '../config/site';
-import { project } from '../config/project';
-import { eurecaLink, secondaryLinks } from '../config/institutional';
+import { eurecaLink, institutionalBrand, secondaryLinks } from '../config/institutional';
 import { withBase } from '../utils/url';
 
 const currentPath = Astro.url.pathname;
@@ -25,10 +24,8 @@ const isCurrent = (href: string) => {
         height="76"
       />
       <span class="brand-txt">
-        <strong>{project.name}</strong>
-        <span>
-          {project.responsibleUnit} · {project.institution}
-        </span>
+        <strong>{institutionalBrand.title}</strong>
+        <span>{institutionalBrand.subtitle}</span>
       </span>
     </a>
     <nav class="secondary-links" aria-label="Enlaces institucionales">

@@ -15,6 +15,11 @@ export interface FooterLogo {
   image: string;
 }
 
+export const institutionalBrand = {
+  title: 'Inteligencia Artificial y Gobierno del Dato',
+  subtitle: 'Vicerrectorado de Infraestructuras, Sostenibilidad y Transformación Digital',
+} as const;
+
 export const eurecaLink = {
   label: 'EURECA-PRO Universidad de León',
   href: 'https://eurecapro.unileon.es/',
