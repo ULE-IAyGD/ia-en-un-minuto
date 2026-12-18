@@ -150,6 +150,19 @@ test('la solicitud de vídeos está en la navegación y ofrece contacto por corr
   await expect(direct).toHaveAttribute('href', /^mailto:ia@unileon\.es/);
 });
 
+test('no hay desbordamiento horizontal en móvil en catálogo y solicitud', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+
+  for (const path of [`${basePath}videos/`, `${basePath}solicitar-video/`]) {
+    await page.goto(path);
+    const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
+  }
+});
+
 test('el diseño se adapta a una pantalla pequeña', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto(basePath);
