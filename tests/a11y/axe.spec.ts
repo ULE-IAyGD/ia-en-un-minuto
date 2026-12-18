@@ -9,6 +9,7 @@ const pages = [
   { name: 'colectivos', path: `${basePath}colectivos/` },
   { name: 'temáticas', path: `${basePath}tematicas/` },
   { name: 'vídeo', path: `${basePath}videos/que-es-la-ia-generativa/` },
+  { name: 'solicitud de vídeos', path: `${basePath}solicitar-video/` },
 ];
 
 for (const entry of pages) {

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getAudiences } from '../utils/content';
+import { videoRequestEmail, videoRequestSubject } from '../utils/request';
+
+const audiences = await getAudiences();
+const fallbackHref = `mailto:${videoRequestEmail}?subject=${encodeURIComponent(videoRequestSubject)}`;
+---
+
+<BaseLayout
+  title="Propón un vídeo corto"
+  description="Propón un tema para una píldora formativa de IA en la ULE en un minuto."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Propón un vídeo' }]} />
+
+  <header class="stack">
+    <h1>Propón un vídeo corto</h1>
+    <p>
+      Cuéntanos qué tema te gustaría ver en una píldora formativa de aproximadamente un minuto. Al
+      enviar el formulario se abrirá tu cliente de correo con el mensaje preparado para
+      {videoRequestEmail}.
+    </p>
+  </header>
+
+  <form class="search-form" data-request-form>
+    <div class="field">
+      <label for="tema">Tema o idea</label>
+      <textarea
+        id="tema"
+        name="tema"
+        rows="4"
+        required
+        placeholder="Ejemplo: cómo verificar la información que genera una IA"
+      ></textarea>
+    </div>
+
+    <div class="search-form__row">
+      <div class="field">
+        <label for="colectivo">Colectivo destinatario</label>
+        <select id="colectivo" name="colectivo">
+          <option value="">Todos / no lo sé</option>
+          {audiences.map((audience) => (
+            <option value={audience.data.name}>{audience.data.name}</option>
+          ))}
+        </select>
+      </div>
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="correo">Correo de contacto</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="comentarios">Comentarios</label>
+      <textarea id="comentarios" name="comentarios" rows="3"></textarea>
+    </div>
+
+    <div class="search-form__actions">
+      <button class="button button--primary" type="button" data-request-submit>
+        Preparar correo
+      </button>
+      <a class="button button--ghost" href={fallbackHref}>
+        Abrir correo directamente
+      </a>
+    </div>
+
+    <p class="notice">
+      Esta web no almacena tus datos ni usa servicios externos. Al enviar, se abrirá tu cliente de
+      correo con el mensaje preparado para {videoRequestEmail}. También puedes escribir directamente
+      a <a href={`mailto:${videoRequestEmail}`}>{videoRequestEmail}</a>.
+    </p>
+    <noscript>
+      <p class="notice">
+        El formulario necesita JavaScript. Usa el enlace «Abrir correo directamente» o escribe a
+        <a href={`mailto:${videoRequestEmail}`}>{videoRequestEmail}</a>.
+      </p>
+    </noscript>
+  </form>
+
+  <script>
+    import { initVideoRequest } from '../scripts/request';
+
+    initVideoRequest();
+  </script>
+</BaseLayout>

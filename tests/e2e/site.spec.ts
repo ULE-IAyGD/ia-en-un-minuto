@@ -124,6 +124,28 @@ test('el enlace de salto y la navegación por teclado funcionan', async ({ page 
   await expect(page.locator('.skip-link')).toBeFocused();
 });
 
+test('la solicitud de vídeos está en la navegación y ofrece contacto por correo', async ({
+  page,
+}) => {
+  await page.goto(basePath);
+
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' });
+  await expect(nav.getByRole('link', { name: 'Propón un vídeo' })).toBeVisible();
+
+  await page.goto(`${basePath}solicitar-video/`);
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Propón un vídeo');
+  await expect(page.getByLabel('Tema o idea')).toBeVisible();
+  await expect(page.getByLabel('Colectivo destinatario')).toBeVisible();
+  await expect(page.getByLabel('Nombre')).toBeVisible();
+  await expect(page.getByLabel('Correo de contacto')).toBeVisible();
+  await expect(page.getByLabel('Comentarios')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Preparar correo' })).toBeVisible();
+
+  const direct = page.locator('#contenido').getByRole('link', { name: 'ia@unileon.es' });
+  await expect(direct).toHaveAttribute('href', /^mailto:ia@unileon\.es/);
+});
+
 test('el diseño se adapta a una pantalla pequeña', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto(basePath);
