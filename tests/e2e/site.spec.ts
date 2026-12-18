@@ -114,12 +114,31 @@ test('la fachada de YouTube no carga el reproductor hasta la acción del usuario
   await expect(iframe).toHaveCount(1);
   await expect(iframe).toHaveAttribute(
     'src',
-    /^https:\/\/www\.youtube-nocookie\.com\/embed\/CvFWgBjG80c\?autoplay=0&rel=0$/,
+    /^https:\/\/www\.youtube-nocookie\.com\/embed\/CvFWgBjG80c\?autoplay=1&playsinline=1&rel=0$/,
   );
+  await expect(iframe).toHaveAttribute('allow', /autoplay/);
 
   const transcriptLink = page.getByRole('link', { name: 'Ir a la transcripción' });
   await transcriptLink.click();
   await expect(page.locator('#transcripcion')).toBeVisible();
+});
+
+test('el reproductor usa formato vertical en móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto(`${basePath}videos/que-es-la-ia-generativa/`);
+
+  const ratio = await page
+    .locator('.video-player__facade')
+    .evaluate((el) => getComputedStyle(el).aspectRatio);
+  expect(ratio).toBe('9 / 16');
+});
+
+test('tocar la fachada del reproductor lo carga', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto(`${basePath}videos/que-es-la-ia-generativa/`);
+
+  await page.locator('.video-player__facade').click({ position: { x: 8, y: 8 } });
+  await expect(page.locator('iframe')).toHaveCount(1);
 });
 
 test('el enlace de salto y la navegación por teclado funcionan', async ({ page }) => {

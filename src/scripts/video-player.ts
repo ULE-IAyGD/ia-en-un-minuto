@@ -9,7 +9,7 @@ function initVideoPlayers(): void {
       return;
     }
 
-    button.addEventListener('click', () => {
+    facade.addEventListener('click', () => {
       const embedUrl = container.dataset.embedUrl;
       const renderKind = container.dataset.renderKind;
       const title = container.dataset.title ?? 'Vídeo';
@@ -25,7 +25,7 @@ function initVideoPlayers(): void {
         iframe.src = embedUrl;
         iframe.title = title;
         iframe.loading = 'lazy';
-        iframe.allow = 'encrypted-media; picture-in-picture; web-share';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.tabIndex = 0;

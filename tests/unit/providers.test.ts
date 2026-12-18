@@ -17,11 +17,12 @@ describe('proveedor YouTube', () => {
     expect(provider?.validate({ ...baseVideo, videoId: null }).valid).toBe(false);
   });
 
-  it('genera una URL de incrustación con privacidad mejorada y sin autoplay', () => {
+  it('genera una URL de incrustación con privacidad mejorada y reproducción tras la acción', () => {
     const provider = getProvider('youtube');
     const embedUrl = provider?.getEmbedUrl(baseVideo);
     expect(embedUrl).toContain('https://www.youtube-nocookie.com/embed/abcdefghijk');
-    expect(embedUrl).toContain('autoplay=0');
+    expect(embedUrl).toContain('autoplay=1');
+    expect(embedUrl).toContain('playsinline=1');
     expect(provider?.getExternalUrl(baseVideo)).toBe('https://www.youtube.com/watch?v=abcdefghijk');
   });
 

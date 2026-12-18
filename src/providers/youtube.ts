@@ -24,7 +24,9 @@ export const youtubeProvider: VideoProvider = {
       return null;
     }
 
-    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=0&rel=0`;
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+      video.videoId,
+    )}?autoplay=1&playsinline=1&rel=0`;
   },
   getExternalUrl(video) {
     if (!validateYoutube(video).valid || !video.videoId) {

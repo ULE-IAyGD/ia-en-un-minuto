@@ -1191,6 +1191,12 @@ button {
   .hero__actions .button {
     width: 100%;
   }
+
+  .video-player__facade,
+  .video-player__frame,
+  .video-player__video {
+    aspect-ratio: 9 / 16;
+  }
 }
 
 .video-grid__item {
