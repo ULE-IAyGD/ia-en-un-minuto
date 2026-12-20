@@ -4,7 +4,7 @@ slug: ia-en-la-docencia-primeras-reflexiones
 title: 'IA en la docencia: primeras reflexiones'
 description: Ideas iniciales para incorporar la IA a la docencia con criterios pedagógicos.
 provider: youtube
-videoId: null
+videoId: y58vT_zW6ZE
 videoUrl: null
 durationSeconds: 60
 audiences:
@@ -16,35 +16,35 @@ tags:
   - enseñanza
 level: basic
 language: es
-publicationDate: null
-lastReviewDate: null
-featured: false
-status: draft
-thumbnail: null
+publicationDate: 2026-12-17
+lastReviewDate: 2026-12-17
+featured: true
+status: published
+thumbnail: images/videos/y58vT_zW6ZE.jpg
 aiAssisted: true
 aiDisclosure: >-
-  Propuesta editorial generada con asistencia de IA y pendiente de revisión
-  humana.
+  Este vídeo se ha generado con diferentes herramientas de inteligencia
+  artificial, como Google Gemini. Pendiente de revisión humana.
 relatedVideos: []
 guideIds: []
 ---
 
 ## Objetivo de aprendizaje
 
-Pendiente.
+Por definir.
 
 ## Idea principal
 
-Pendiente.
+Por definir.
 
 ## Transcripción
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Referencias
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Recursos complementarios
 
-Pendiente.
+Pendiente de revisión humana.

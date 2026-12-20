@@ -61,15 +61,17 @@ test('las propuestas sin vídeo se marcan como «Saldrá pronto»', async ({ pag
   await page.goto(`${basePath}videos/`);
 
   const soonBadges = page.locator('[data-video-grid] .badge--soon');
-  await expect(soonBadges).toHaveCount(25);
+  await expect(soonBadges).toHaveCount(16);
   await expect(soonBadges.first()).toHaveText('Saldrá pronto');
 
-  const genericCard = page.locator('[data-video-grid] [data-slug="etica-y-sesgos-en-ia"]');
+  const genericCard = page.locator(
+    '[data-video-grid] [data-slug="privacidad-que-datos-no-compartir"]',
+  );
   await expect(genericCard).toContainText('Saldrá pronto');
   await expect(genericCard).toContainText('Duración por confirmar');
   await expect(genericCard.locator('h3 a')).toHaveAttribute(
     'href',
-    /videos\/etica-y-sesgos-en-ia\/$/,
+    /videos\/privacidad-que-datos-no-compartir\/$/,
   );
 });
 

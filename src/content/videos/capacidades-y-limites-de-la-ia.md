@@ -6,7 +6,7 @@ description: >-
   Qué puede hacer la IA, qué no puede garantizar y por qué conviene mantener
   criterio.
 provider: youtube
-videoId: null
+videoId: qNgkckcnReo
 videoUrl: null
 durationSeconds: 60
 audiences:
@@ -20,35 +20,35 @@ tags:
   - pensamiento crítico
 level: basic
 language: es
-publicationDate: null
-lastReviewDate: null
-featured: false
-status: draft
-thumbnail: null
+publicationDate: 2026-12-17
+lastReviewDate: 2026-12-17
+featured: true
+status: published
+thumbnail: images/videos/qNgkckcnReo.jpg
 aiAssisted: true
 aiDisclosure: >-
-  Propuesta editorial generada con asistencia de IA y pendiente de revisión
-  humana.
+  Este vídeo se ha generado con diferentes herramientas de inteligencia
+  artificial, como Google Gemini. Pendiente de revisión humana.
 relatedVideos: []
 guideIds: []
 ---
 
 ## Objetivo de aprendizaje
 
-Pendiente.
+Por definir.
 
 ## Idea principal
 
-Pendiente.
+Por definir.
 
 ## Transcripción
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Referencias
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Recursos complementarios
 
-Pendiente.
+Pendiente de revisión humana.

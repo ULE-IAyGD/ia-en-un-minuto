@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Referencias bibliográficas"
+  description="Referencias, marco normativo y fuentes consultadas sobre inteligencia artificial, alfabetización digital y uso responsable."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Referencias' }]} />
+
+  <header class="stack">
+    <h1>Referencias bibliográficas</h1>
+    <p>
+      Marco normativo, frameworks de competencias, fuentes científicas y documentos de consulta
+      utilizados en la elaboración de los contenidos de esta plataforma.
+    </p>
+  </header>
+
+  <section id="marco-normativo">
+    <h2>2. Marco normativo</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Referencia</th>
+          <th>Temática</th>
+          <th>Acceso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Reglamento (UE) 2024/1689 — Reglamento Europeo de Inteligencia Artificial (AI Act)
+          </td>
+          <td>Uso responsable, riesgos, transparencia y supervisión humana</td>
+          <td>EUR-Lex</td>
+        </tr>
+        <tr>
+          <td>Artículo 4 del Reglamento Europeo de IA</td>
+          <td>Alfabetización en inteligencia artificial</td>
+          <td>Reglamento europeo</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="competencias-alfabetizacion">
+    <h2>3. Competencias y alfabetización en inteligencia artificial</h2>
+    <p>
+      Estas referencias son especialmente relevantes para la serie de episodios sobre el desarrollo
+      de competencias frente al aprendizaje instrumental de herramientas.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Referencia</th>
+          <th>Entidad</th>
+          <th>Año</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>DigComp — Digital Competence Framework for Citizens</td>
+          <td>Comisión Europea</td>
+          <td>Marco de referencia</td>
+        </tr>
+        <tr>
+          <td>AI Competency Framework for Teachers</td>
+          <td>UNESCO</td>
+          <td>2024</td>
+        </tr>
+        <tr>
+          <td>AI Competency Framework for Students</td>
+          <td>UNESCO</td>
+          <td>2024</td>
+        </tr>
+        <tr>
+          <td>AI Risk Management Framework (AI RMF 1.0)</td>
+          <td>NIST</td>
+          <td>2023</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>Enlaces a los documentos originales</h3>
+    <ul>
+      <li>Comisión Europea — Digital Competence Framework (DigComp).</li>
+      <li>
+        Miao, F. y Cukurova, M. (2024). UNESCO.
+        <cite>AI Competency Framework for Teachers</cite>.
+      </li>
+      <li>
+        Miao, F., Shiohira, K. y Lao, N. (2024). UNESCO.
+        <cite>AI Competency Framework for Students</cite>.
+      </li>
+      <li>
+        NIST (2023).
+        <cite>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</cite>.
+      </li>
+    </ul>
+  </section>
+
+  <section id="salud-digital">
+    <h2>4. Salud digital, bienestar y riesgos psicosociales</h2>
+
+    <h3>Tecnoestrés</h3>
+    <p>
+      Salanova, M., Llorens, S., Cifre, E. y Nogareda, C. (2006).
+      <cite>NTP 730: Tecnoestrés: concepto, medida e intervención psicosocial</cite>. Instituto
+      Nacional de Seguridad y Salud en el Trabajo.
+    </p>
+    <p>
+      Consultar documento original
+      <a href="https://www.insst.es/" target="_blank" rel="noopener noreferrer">
+        (INSST)
+      </a>
+      .
+    </p>
+    <p>
+      <strong>Temáticas:</strong> tecnoestrés, sobrecarga tecnológica, ansiedad, fatiga, dependencia
+      tecnológica y adaptación al cambio.
+    </p>
+
+    <h3>Intensificación del trabajo mediante IA</h3>
+    <p>AI Doesn’t Reduce Work—It Intensifies It. Harvard Business Review.</p>
+    <p>
+      <strong>Temáticas:</strong> productividad, intensificación del trabajo, expectativas de
+      rendimiento, carga laboral y ahorro de tiempo.
+    </p>
+    <p class="notice">Pendiente de recuperar el enlace exacto del artículo utilizado.</p>
+  </section>
+
+  <section id="investigacion-cientifica">
+    <h2>5. Investigación científica sobre el impacto de la IA</h2>
+
+    <h3>Complacencia de los modelos de inteligencia artificial</h3>
+    <p>
+      Cheng, M., Lee, C., Khadpe, P., Yu, S., Han, D. y Jurafsky, D. (2026).
+      <cite>Sycophantic AI decreases prosocial intentions and promotes dependence</cite>.
+      <em>Science</em>, 391(6792), eaec8352.
+    </p>
+    <ul>
+      <li>
+        Publicación científica definitiva — DOI:
+        <a href="https://doi.org/10.1126/science.aec8352" target="_blank" rel="noopener noreferrer">
+          10.1126/science.aec8352
+        </a>
+      </li>
+      <li>
+        Prepublicación utilizada originalmente —
+        <a href="https://arxiv.org/abs/2510.01395" target="_blank" rel="noopener noreferrer">
+          arXiv:2510.01395
+        </a>
+      </li>
+    </ul>
+    <p>
+      <strong>Temáticas:</strong> complacencia algorítmica, dependencia de la IA, pensamiento
+      crítico, validación de opiniones y autonomía personal.
+    </p>
+  </section>
+</BaseLayout>

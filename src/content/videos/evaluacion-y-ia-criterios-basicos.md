@@ -4,7 +4,7 @@ slug: evaluacion-y-ia-criterios-basicos
 title: 'Evaluación y IA: criterios básicos'
 description: Criterios para revisar el uso de la IA en actividades evaluables.
 provider: youtube
-videoId: null
+videoId: 8JXWi6yOEDQ
 videoUrl: null
 durationSeconds: 60
 audiences:
@@ -17,35 +17,35 @@ tags:
   - integridad
 level: intermediate
 language: es
-publicationDate: null
-lastReviewDate: null
-featured: false
-status: draft
-thumbnail: null
+publicationDate: 2026-12-17
+lastReviewDate: 2026-12-17
+featured: true
+status: published
+thumbnail: images/videos/8JXWi6yOEDQ.jpg
 aiAssisted: true
 aiDisclosure: >-
-  Propuesta editorial generada con asistencia de IA y pendiente de revisión
-  humana.
+  Este vídeo se ha generado con diferentes herramientas de inteligencia
+  artificial, como Google Gemini. Pendiente de revisión humana.
 relatedVideos: []
 guideIds: []
 ---
 
 ## Objetivo de aprendizaje
 
-Pendiente.
+Por definir.
 
 ## Idea principal
 
-Pendiente.
+Por definir.
 
 ## Transcripción
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Referencias
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Recursos complementarios
 
-Pendiente.
+Pendiente de revisión humana.

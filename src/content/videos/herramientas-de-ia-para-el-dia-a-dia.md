@@ -4,7 +4,7 @@ slug: herramientas-de-ia-para-el-dia-a-dia
 title: Herramientas de IA para el día a día
 description: Criterios para elegir herramientas de IA y utilizarlas con prudencia.
 provider: youtube
-videoId: null
+videoId: -JG2ueb91xY
 videoUrl: null
 durationSeconds: 60
 audiences:
@@ -17,35 +17,35 @@ tags:
   - uso responsable
 level: basic
 language: es
-publicationDate: null
-lastReviewDate: null
-featured: false
-status: draft
-thumbnail: null
+publicationDate: 2026-12-17
+lastReviewDate: 2026-12-17
+featured: true
+status: published
+thumbnail: images/videos/-JG2ueb91xY.jpg
 aiAssisted: true
 aiDisclosure: >-
-  Propuesta editorial generada con asistencia de IA y pendiente de revisión
-  humana.
+  Este vídeo se ha generado con diferentes herramientas de inteligencia
+  artificial, como Google Gemini. Pendiente de revisión humana.
 relatedVideos: []
 guideIds: []
 ---
 
 ## Objetivo de aprendizaje
 
-Pendiente.
+Por definir.
 
 ## Idea principal
 
-Pendiente.
+Por definir.
 
 ## Transcripción
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Referencias
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Recursos complementarios
 
-Pendiente.
+Pendiente de revisión humana.

@@ -4,7 +4,7 @@ slug: como-funcionan-los-modelos-de-lenguaje
 title: ¿Cómo funcionan los modelos de lenguaje?
 description: Una aproximación divulgativa a los modelos de lenguaje y a sus implicaciones.
 provider: youtube
-videoId: null
+videoId: WvwOG_qsvF4
 videoUrl: null
 durationSeconds: 60
 audiences:
@@ -17,35 +17,35 @@ tags:
   - LLM
 level: intermediate
 language: es
-publicationDate: null
-lastReviewDate: null
-featured: false
-status: draft
-thumbnail: null
+publicationDate: 2026-12-17
+lastReviewDate: 2026-12-17
+featured: true
+status: published
+thumbnail: images/videos/WvwOG_qsvF4.jpg
 aiAssisted: true
 aiDisclosure: >-
-  Propuesta editorial generada con asistencia de IA y pendiente de revisión
-  humana.
+  Este vídeo se ha generado con diferentes herramientas de inteligencia
+  artificial, como Google Gemini. Pendiente de revisión humana.
 relatedVideos: []
 guideIds: []
 ---
 
 ## Objetivo de aprendizaje
 
-Pendiente.
+Por definir.
 
 ## Idea principal
 
-Pendiente.
+Por definir.
 
 ## Transcripción
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Referencias
 
-Pendiente.
+Pendiente de revisión humana.
 
 ## Recursos complementarios
 
-Pendiente.
+Pendiente de revisión humana.

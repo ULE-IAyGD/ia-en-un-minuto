@@ -4,6 +4,7 @@ export const navigation = [
   { label: 'Colectivos', href: '/colectivos/' },
   { label: 'Temáticas', href: '/tematicas/' },
   { label: 'Guías', href: '/guias/' },
+  { label: 'Referencias', href: '/referencias/' },
   { label: 'Propón un vídeo', href: '/solicitar-video/' },
 ] as const;
 
