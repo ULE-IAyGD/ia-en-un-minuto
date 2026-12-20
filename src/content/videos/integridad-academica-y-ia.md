@@ -8,7 +8,7 @@ description: >-
 provider: youtube
 videoId: jNdD0yf-SPg
 videoUrl: null
-durationSeconds: 44
+durationSeconds: 45
 audiences:
   - estudiantes
   - docentes
@@ -49,7 +49,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=jNdD0yf-SPg)
+- [Vídeo original en YouTube](https://youtube.com/shorts/jNdD0yf-SPg)
 
 ## Recursos complementarios
 

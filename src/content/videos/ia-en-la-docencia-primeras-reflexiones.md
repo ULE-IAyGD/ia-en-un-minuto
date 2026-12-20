@@ -1,19 +1,24 @@
 ---
 id: ia-en-la-docencia-primeras-reflexiones
 slug: ia-en-la-docencia-primeras-reflexiones
-title: 'IA en la docencia: primeras reflexiones'
-description: Ideas iniciales para incorporar la IA a la docencia con criterios pedagógicos.
+title: El principio de mínimo privilegio en IA
+description: >-
+  Qué es el principio de mínimo privilegio y por qué conviene aplicarlo al dar
+  permisos a sistemas de inteligencia artificial.
 provider: youtube
 videoId: y58vT_zW6ZE
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 46
 audiences:
   - docentes
+  - investigadores
+  - ptgas
 categories:
-  - docencia
+  - seguridad
+  - herramientas-permisos
 tags:
-  - docencia
-  - enseñanza
+  - mínimo privilegio
+  - seguridad
 level: basic
 language: es
 publicationDate: 2026-12-17
@@ -44,7 +49,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=y58vT_zW6ZE)
+- [Vídeo original en YouTube](https://youtube.com/shorts/y58vT_zW6ZE)
 
 ## Recursos complementarios
 

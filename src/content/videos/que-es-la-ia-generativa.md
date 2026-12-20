@@ -1,12 +1,12 @@
 ---
 id: que-es-la-ia-generativa
 slug: que-es-la-ia-generativa
-title: IA generativa. Crear frente a clasificar
+title: 'IA generativa: Crear frente a clasificar'
 description: Diferencia entre generar contenido con IA y clasificar información existente.
 provider: youtube
-videoId: CvFWgBjG80c
+videoId: WvwOG_qsvF4
 videoUrl: null
-durationSeconds: 45
+durationSeconds: 48
 audiences:
   - comunidad-universitaria
   - estudiantes
@@ -24,7 +24,7 @@ publicationDate: 2026-12-17
 lastReviewDate: 2026-12-17
 featured: true
 status: published
-thumbnail: images/videos/CvFWgBjG80c.jpg
+thumbnail: images/videos/WvwOG_qsvF4.jpg
 aiAssisted: true
 aiDisclosure: >-
   Este vídeo se ha generado con diferentes herramientas de inteligencia

@@ -1,21 +1,25 @@
 ---
 id: etica-y-sesgos-en-ia
 slug: etica-y-sesgos-en-ia
-title: Ética y sesgos en IA
-description: Cómo identificar sesgos y valorar las consecuencias éticas del uso de la IA.
+title: ¿Qué hace la inteligencia artificial generativa?
+description: >-
+  Qué tipo de contenidos produce la inteligencia artificial generativa y cómo se
+  diferencia de otras capacidades.
 provider: youtube
 videoId: OKsZbBVxzFk
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 51
 audiences:
-  - investigadores
+  - comunidad-universitaria
+  - estudiantes
   - docentes
 categories:
-  - etica
+  - ia-generativa
+  - inteligencia-artificial
 tags:
-  - ética
-  - sesgos
-level: intermediate
+  - IA generativa
+  - generación de contenido
+level: basic
 language: es
 publicationDate: 2026-12-17
 lastReviewDate: 2026-12-17
@@ -45,7 +49,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=OKsZbBVxzFk)
+- [Vídeo original en YouTube](https://youtube.com/shorts/OKsZbBVxzFk)
 
 ## Recursos complementarios
 

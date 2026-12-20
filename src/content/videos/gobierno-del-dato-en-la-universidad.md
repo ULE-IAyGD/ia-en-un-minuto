@@ -1,21 +1,24 @@
 ---
 id: gobierno-del-dato-en-la-universidad
 slug: gobierno-del-dato-en-la-universidad
-title: Gobierno del dato en la universidad
-description: 'Calidad, procedencia y uso responsable de los datos en proyectos de IA.'
+title: ¿Por qué el Docente Debe Declarar el Uso de IA?
+description: >-
+  Por qué el profesorado debe declarar el uso de IA y cómo hacerlo con
+  transparencia.
 provider: youtube
 videoId: LdldEplMZ9g
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 47
 audiences:
-  - ptgas
-  - investigadores
+  - docentes
+  - estudiantes
 categories:
-  - gobierno-del-dato
+  - docencia
+  - integridad-academica
 tags:
-  - datos
-  - gobernanza
-level: intermediate
+  - declaración de uso de IA
+  - docencia
+level: basic
 language: es
 publicationDate: 2026-12-17
 lastReviewDate: 2026-12-17
@@ -45,7 +48,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=LdldEplMZ9g)
+- [Vídeo original en YouTube](https://youtube.com/shorts/LdldEplMZ9g)
 
 ## Recursos complementarios
 

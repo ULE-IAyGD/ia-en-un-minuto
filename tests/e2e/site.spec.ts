@@ -61,7 +61,7 @@ test('las propuestas sin vídeo se marcan como «Saldrá pronto»', async ({ pag
   await page.goto(`${basePath}videos/`);
 
   const soonBadges = page.locator('[data-video-grid] .badge--soon');
-  await expect(soonBadges).toHaveCount(16);
+  await expect(soonBadges).toHaveCount(17);
   await expect(soonBadges.first()).toHaveText('Saldrá pronto');
 
   const genericCard = page.locator(
@@ -116,7 +116,7 @@ test('la fachada de YouTube no carga el reproductor hasta la acción del usuario
   await expect(iframe).toHaveCount(1);
   await expect(iframe).toHaveAttribute(
     'src',
-    /^https:\/\/www\.youtube-nocookie\.com\/embed\/CvFWgBjG80c\?autoplay=1&playsinline=1&rel=0$/,
+    /^https:\/\/www\.youtube-nocookie\.com\/embed\/WvwOG_qsvF4\?autoplay=1&playsinline=1&rel=0$/,
   );
   await expect(iframe).toHaveAttribute('allow', /autoplay/);
 

@@ -4,9 +4,9 @@ slug: agentes-de-ia-que-son-y-que-pueden-hacer
 title: La diferencia clave de la IA agéntica
 description: Qué distingue a la IA agéntica de otros usos de la IA y por qué conviene supervisarla.
 provider: youtube
-videoId: VS1Zz3ds704
+videoId: eMYyjX5bheE
 videoUrl: null
-durationSeconds: 49
+durationSeconds: 52
 audiences:
   - investigadores
   - docentes
@@ -24,7 +24,7 @@ publicationDate: 2026-12-17
 lastReviewDate: 2026-12-17
 featured: true
 status: published
-thumbnail: images/videos/VS1Zz3ds704.jpg
+thumbnail: images/videos/eMYyjX5bheE.jpg
 aiAssisted: true
 aiDisclosure: >-
   Este vídeo se ha generado con diferentes herramientas de inteligencia
@@ -48,7 +48,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=VS1Zz3ds704)
+- [Vídeo original en YouTube](https://youtube.com/shorts/eMYyjX5bheE)
 
 ## Recursos complementarios
 

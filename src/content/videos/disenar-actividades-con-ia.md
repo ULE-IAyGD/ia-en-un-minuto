@@ -1,20 +1,24 @@
 ---
 id: disenar-actividades-con-ia
 slug: disenar-actividades-con-ia
-title: Diseñar actividades con IA
-description: Consideraciones para diseñar actividades de aprendizaje que integren la IA.
+title: Trazabilidad de las acciones de un agente
+description: >-
+  Por qué conviene registrar y poder revisar las acciones que ejecuta un agente
+  de inteligencia artificial.
 provider: youtube
 videoId: htmtBm3FEE8
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 48
 audiences:
+  - investigadores
   - docentes
+  - ptgas
 categories:
-  - docencia
-  - evaluacion
+  - agentes-ia
+  - supervision-humana-agentes
 tags:
-  - actividades
-  - evaluación
+  - trazabilidad
+  - agentes
 level: intermediate
 language: es
 publicationDate: 2026-12-17
@@ -45,7 +49,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=htmtBm3FEE8)
+- [Vídeo original en YouTube](https://youtube.com/shorts/htmtBm3FEE8)
 
 ## Recursos complementarios
 

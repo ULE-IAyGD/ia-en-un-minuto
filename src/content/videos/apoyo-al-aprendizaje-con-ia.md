@@ -6,7 +6,7 @@ description: Por qué la IA puede apoyar el aprendizaje, pero no puede aprender 
 provider: youtube
 videoId: _CBiC5dtvLA
 videoUrl: null
-durationSeconds: 47
+durationSeconds: 48
 audiences:
   - estudiantes
   - docentes
@@ -47,7 +47,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=_CBiC5dtvLA)
+- [Vídeo original en YouTube](https://youtube.com/shorts/_CBiC5dtvLA)
 
 ## Recursos complementarios
 

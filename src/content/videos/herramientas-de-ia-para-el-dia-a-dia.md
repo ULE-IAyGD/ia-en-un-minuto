@@ -6,15 +6,16 @@ description: Qué son las alucinaciones de los modelos de lenguaje y por qué oc
 provider: youtube
 videoId: -JG2ueb91xY
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 51
 audiences:
   - ptgas
   - comunidad-universitaria
 categories:
-  - herramientas
+  - modelos-de-lenguaje
+  - verificacion-informacion
 tags:
-  - herramientas
-  - uso responsable
+  - alucinaciones
+  - modelos de lenguaje
 level: basic
 language: es
 publicationDate: 2026-12-17
@@ -45,7 +46,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=-JG2ueb91xY)
+- [Vídeo original en YouTube](https://youtube.com/shorts/-JG2ueb91xY)
 
 ## Recursos complementarios
 

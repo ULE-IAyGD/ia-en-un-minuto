@@ -1,21 +1,25 @@
 ---
 id: evaluacion-y-ia-criterios-basicos
 slug: evaluacion-y-ia-criterios-basicos
-title: 'Evaluación y IA: criterios básicos'
-description: Criterios para revisar el uso de la IA en actividades evaluables.
+title: Cómo un LLM genera texto sin garantizar verdades
+description: >-
+  Cómo genera texto un modelo de lenguaje y por qué una respuesta convincente no
+  garantiza que sea cierta.
 provider: youtube
 videoId: 8JXWi6yOEDQ
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 45
 audiences:
+  - comunidad-universitaria
+  - estudiantes
   - docentes
 categories:
-  - evaluacion
-  - integridad-academica
+  - modelos-de-lenguaje
+  - verificacion-informacion
 tags:
-  - evaluación
-  - integridad
-level: intermediate
+  - modelos de lenguaje
+  - verificación
+level: basic
 language: es
 publicationDate: 2026-12-17
 lastReviewDate: 2026-12-17
@@ -45,7 +49,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=8JXWi6yOEDQ)
+- [Vídeo original en YouTube](https://youtube.com/shorts/8JXWi6yOEDQ)
 
 ## Recursos complementarios
 

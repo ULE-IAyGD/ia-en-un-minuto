@@ -50,7 +50,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=1qmjnjFtf9s)
+- [Vídeo original en YouTube](https://youtube.com/shorts/1qmjnjFtf9s)
 
 ## Recursos complementarios
 

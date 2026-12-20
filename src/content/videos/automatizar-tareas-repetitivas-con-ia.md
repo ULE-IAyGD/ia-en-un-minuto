@@ -1,20 +1,24 @@
 ---
 id: automatizar-tareas-repetitivas-con-ia
 slug: automatizar-tareas-repetitivas-con-ia
-title: Automatizar tareas repetitivas con IA
-description: Qué tareas se pueden automatizar y qué controles conviene mantener.
+title: ¿Por qué engancha tanto utilizar la IA?
+description: >-
+  Por qué la IA puede resultar tan atractiva y qué señales conviene observar para
+  no perder el control de su uso.
 provider: youtube
 videoId: bQFkODBX4hk
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 48
 audiences:
-  - ptgas
+  - comunidad-universitaria
+  - estudiantes
 categories:
-  - automatizacion
+  - productividad
+  - pensamiento-critico
 tags:
-  - automatización
-  - procesos
-level: intermediate
+  - uso excesivo
+  - enganche
+level: basic
 language: es
 publicationDate: 2026-12-17
 lastReviewDate: 2026-12-17
@@ -44,7 +48,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=bQFkODBX4hk)
+- [Vídeo original en YouTube](https://youtube.com/shorts/bQFkODBX4hk)
 
 ## Recursos complementarios
 

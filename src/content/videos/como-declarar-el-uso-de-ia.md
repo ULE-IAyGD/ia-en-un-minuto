@@ -6,7 +6,7 @@ description: Qué significa declarar el uso de IA y por qué es importante hacer
 provider: youtube
 videoId: pA9FNE6LO0U
 videoUrl: null
-durationSeconds: 48
+durationSeconds: 49
 audiences:
   - estudiantes
   - docentes
@@ -48,7 +48,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=pA9FNE6LO0U)
+- [Vídeo original en YouTube](https://youtube.com/shorts/pA9FNE6LO0U)
 
 ## Recursos complementarios
 

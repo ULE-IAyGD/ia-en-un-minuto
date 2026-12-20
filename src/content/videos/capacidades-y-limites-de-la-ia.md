@@ -1,23 +1,23 @@
 ---
 id: capacidades-y-limites-de-la-ia
 slug: capacidades-y-limites-de-la-ia
-title: Capacidades y límites de la IA
+title: ¿Qué es la soberanía digital en IA?
 description: >-
-  Qué puede hacer la IA, qué no puede garantizar y por qué conviene mantener
-  criterio.
+  Qué implica la soberanía digital en inteligencia artificial y por qué
+  condiciona la autonomía tecnológica.
 provider: youtube
 videoId: qNgkckcnReo
 videoUrl: null
-durationSeconds: 60
+durationSeconds: 65
 audiences:
   - docentes
   - comunidad-universitaria
 categories:
-  - capacidades-limitaciones
-  - pensamiento-critico
+  - ia-soberana
+  - independencia-tecnologica
 tags:
-  - límites
-  - pensamiento crítico
+  - soberanía digital
+  - autonomía tecnológica
 level: basic
 language: es
 publicationDate: 2026-12-17
@@ -48,7 +48,7 @@ Pendiente de revisión humana.
 ## Referencias
 
 - [IA en la Universidad de León](https://ia.unileon.es/)
-- [Vídeo original en YouTube](https://www.youtube.com/watch?v=qNgkckcnReo)
+- [Vídeo original en YouTube](https://youtube.com/shorts/qNgkckcnReo)
 
 ## Recursos complementarios
 
