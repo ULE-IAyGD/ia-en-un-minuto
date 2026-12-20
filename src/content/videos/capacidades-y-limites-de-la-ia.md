@@ -47,7 +47,8 @@ Pendiente de revisión humana.
 
 ## Referencias
 
-Pendiente de revisión humana.
+- [IA en la Universidad de León](https://ia.unileon.es/)
+- [Vídeo original en YouTube](https://www.youtube.com/watch?v=qNgkckcnReo)
 
 ## Recursos complementarios
 

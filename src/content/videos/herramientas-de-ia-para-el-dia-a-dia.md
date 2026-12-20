@@ -1,8 +1,8 @@
 ---
 id: herramientas-de-ia-para-el-dia-a-dia
 slug: herramientas-de-ia-para-el-dia-a-dia
-title: Herramientas de IA para el día a día
-description: Criterios para elegir herramientas de IA y utilizarlas con prudencia.
+title: ¿Por qué un LLM inventa información?
+description: Qué son las alucinaciones de los modelos de lenguaje y por qué ocurre que inventen información.
 provider: youtube
 videoId: -JG2ueb91xY
 videoUrl: null
@@ -44,7 +44,8 @@ Pendiente de revisión humana.
 
 ## Referencias
 
-Pendiente de revisión humana.
+- [IA en la Universidad de León](https://ia.unileon.es/)
+- [Vídeo original en YouTube](https://www.youtube.com/watch?v=-JG2ueb91xY)
 
 ## Recursos complementarios
 
