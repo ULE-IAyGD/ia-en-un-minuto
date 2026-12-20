@@ -5,7 +5,7 @@ const basePath = '/ia-en-un-minuto/';
 test('la página principal presenta la iniciativa y el buscador', async ({ page }) => {
   await page.goto(basePath);
 
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('IA en la ULE en un minuto');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('IA en un minuto');
   await expect(page.getByRole('searchbox', { name: 'Buscar' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Explorar el catálogo' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Acceso por colectivos' })).toBeVisible();

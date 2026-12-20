@@ -1,5 +1,5 @@
 export const project = {
-  name: 'IA en la ULE en un minuto',
+  name: 'IA en un minuto',
   shortName: 'IA en un minuto',
   subtitle: 'Microformación en inteligencia artificial',
   description:
