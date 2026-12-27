@@ -45,7 +45,7 @@ test('el catálogo muestra los borradores en modo demostración y permite buscar
   await page.goto(`${basePath}videos/`);
 
   const cards = page.locator('[data-video-grid] > [data-slug]');
-  await expect(cards).toHaveCount(35);
+  await expect(cards).toHaveCount(64);
 
   await page.getByRole('searchbox', { name: 'Buscar' }).fill('privacidad');
   await expect(page.locator('[data-search-status]')).toContainText('encontrado');
@@ -54,7 +54,7 @@ test('el catálogo muestra los borradores en modo demostración y permite buscar
   const visibleCards = page.locator('[data-video-grid] > [data-slug]:not([hidden])');
   const visibleCount = await visibleCards.count();
   expect(visibleCount).toBeGreaterThan(0);
-  expect(visibleCount).toBeLessThan(35);
+  expect(visibleCount).toBeLessThan(64);
 });
 
 test('las propuestas sin vídeo se marcan como «Saldrá pronto»', async ({ page }) => {
