@@ -8,6 +8,7 @@ node_modules/
 # Astro y artefactos de compilación
 # ==================================================
 dist/
+dist.zip
 .astro/
 .output/
 .vercel/
