@@ -1,0 +1,65 @@
+[
+  {
+    "id": "documentacion-institucional",
+    "name": "Documentación institucional",
+    "description": "Documentos, guías y marcos de referencia de instituciones públicas y universitarias.",
+    "icon": "institution",
+    "order": 10
+  },
+  {
+    "id": "marco-normativo",
+    "name": "Marco normativo",
+    "description": "Reglamentos, leyes y disposiciones que regulan el uso de la inteligencia artificial.",
+    "icon": "normative",
+    "order": 20
+  },
+  {
+    "id": "competencias-alfabetizacion",
+    "name": "Competencias y alfabetización en inteligencia artificial",
+    "description": "Referencias especialmente relevantes para la serie de episodios sobre el desarrollo de competencias frente al aprendizaje instrumental de herramientas.",
+    "icon": "competences",
+    "order": 30
+  },
+  {
+    "id": "salud-digital",
+    "name": "Salud digital, bienestar y riesgos psicosociales",
+    "description": "Publicaciones sobre tecnoestrés, intensificación del trabajo y riesgos psicosociales asociados al uso de la tecnología.",
+    "icon": "wellbeing",
+    "order": 40
+  },
+  {
+    "id": "investigacion-cientifica",
+    "name": "Investigación científica",
+    "description": "Artículos científicos y estudios sobre los impactos, límites y efectos de la inteligencia artificial.",
+    "icon": "research",
+    "order": 50
+  },
+  {
+    "id": "informes-tecnicos",
+    "name": "Informes y documentos técnicos",
+    "description": "Informes técnicos, metodologías y marcos de referencia para evaluar y gestionar la inteligencia artificial.",
+    "icon": "technical",
+    "order": 60
+  },
+  {
+    "id": "etica-gobernanza",
+    "name": "Ética y gobernanza",
+    "description": "Publicaciones sobre ética, gobernanza, transparencia y rendición de cuentas en inteligencia artificial.",
+    "icon": "ethics",
+    "order": 70
+  },
+  {
+    "id": "seguridad-privacidad",
+    "name": "Seguridad y privacidad",
+    "description": "Recursos sobre protección de datos, seguridad y privacidad en herramientas de inteligencia artificial.",
+    "icon": "security",
+    "order": 80
+  },
+  {
+    "id": "recursos-divulgativos",
+    "name": "Recursos divulgativos",
+    "description": "Artículos y recursos de divulgación para comprender el impacto de la inteligencia artificial.",
+    "icon": "divulgative",
+    "order": 90
+  }
+]

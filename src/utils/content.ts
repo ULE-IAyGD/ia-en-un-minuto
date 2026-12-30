@@ -3,6 +3,7 @@ import { guides, type Guide } from '../config/guides';
 import { withBase } from './url';
 
 export type VideoEntry = CollectionEntry<'videos'>;
+export type ReferenceEntry = CollectionEntry<'references'>;
 export type AudienceEntry = CollectionEntry<'audiences'>;
 export type CategoryGroupEntry = CollectionEntry<'categoryGroups'>;
 export type CategoryEntry = CollectionEntry<'categories'>;

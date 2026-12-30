@@ -1,0 +1,175 @@
+---
+import type { ReferenceEntry } from '../utils/content';
+import ReferenceIcon from './ReferenceIcon.astro';
+import TagList from './TagList.astro';
+import {
+  formatReferenceAuthors,
+  referenceTypeMeta,
+  type ReferenceTypeValue,
+} from '../utils/references';
+
+interface RelatedVideoLink {
+  title: string;
+  url: string;
+}
+
+interface Props {
+  reference: ReferenceEntry;
+  categoryName: string;
+  searchText: string;
+  relatedVideos: RelatedVideoLink[];
+}
+
+const { reference, searchText, relatedVideos } = Astro.props;
+const data = reference.data;
+const typeMeta = referenceTypeMeta[data.type as ReferenceTypeValue];
+const authorsLabel = formatReferenceAuthors(data.authors);
+const hasMeta = Boolean(data.institution || data.publisher || data.journal);
+const hasLinks = Boolean(data.doi || data.url || data.alternativeUrls.length > 0);
+---
+
+<article
+  class:list={['reference-card', `reference-card--${data.type}`]}
+  id={`ref-${data.id}`}
+  data-reference-card={data.id}
+  data-title={data.title}
+  data-category={data.category.id}
+  data-type={data.type}
+  data-year={data.year === null ? '' : String(data.year)}
+  data-tags={JSON.stringify(data.tags)}
+  data-search={searchText}
+>
+  <header class="reference-card__header">
+    <div class="reference-card__badges">
+      <span class:list={['reference-card__type', `reference-card__type--${data.type}`]}>
+        <ReferenceIcon name={typeMeta.icon} className="reference-card__type-icon" />
+        {typeMeta.label}
+      </span>
+      {data.year !== null && <span class="reference-card__year">{data.year}</span>}
+    </div>
+    <h3 class="reference-card__title">{data.title}</h3>
+    {authorsLabel && <p class="reference-card__authors">{authorsLabel}</p>}
+  </header>
+
+  {hasMeta && (
+    <dl class="reference-card__meta">
+      {data.institution && (
+        <div>
+          <dt>Institución</dt>
+          <dd>{data.institution}</dd>
+        </div>
+      )}
+      {data.publisher && (
+        <div>
+          <dt>Editorial</dt>
+          <dd>{data.publisher}</dd>
+        </div>
+      )}
+      {data.journal && (
+        <div>
+          <dt>Revista</dt>
+          <dd>{data.journal}</dd>
+        </div>
+      )}
+    </dl>
+  )}
+
+  {data.description && <p class="reference-card__description">{data.description}</p>}
+
+  <div class="reference-card__citation">
+    <p class="reference-card__citation-text">{data.citation}</p>
+    <button
+      class="button button--ghost reference-card__copy"
+      type="button"
+      data-copy-citation={data.citation}
+      aria-label={`Copiar cita bibliográfica de ${data.title}`}
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      Copiar cita
+    </button>
+    <span class="reference-card__copy-status" role="status" aria-live="polite"></span>
+  </div>
+
+  {data.relatedParts.length > 0 && (
+    <ul class="reference-card__parts" aria-label="Contenido relacionado">
+      {data.relatedParts.map((part) => (
+        <li>
+          <span class="badge badge--accent">{part.label}</span>
+          {part.title &&
+            (part.url ? (
+              <a href={part.url} target="_blank" rel="noopener noreferrer">
+                {part.title}
+              </a>
+            ) : (
+              <span>{part.title}</span>
+            ))}
+          {part.description && (
+            <span class="reference-card__part-description">{part.description}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {hasLinks && (
+    <div class="reference-card__links">
+      {data.doi && (
+        <a href={`https://doi.org/${data.doi}`} target="_blank" rel="noopener noreferrer">
+          DOI: {data.doi}
+        </a>
+      )}
+      {data.url && (
+        <a href={data.url} target="_blank" rel="noopener noreferrer">
+          {data.urlLabel ?? 'Ver documento original'}
+        </a>
+      )}
+      {data.alternativeUrls.map((link) => (
+        <a href={link.url} target="_blank" rel="noopener noreferrer">
+          {link.label}
+          {link.note && <span> ({link.note})</span>}
+        </a>
+      ))}
+    </div>
+  )}
+
+  {data.tags.length > 0 && (
+    <div class="reference-card__tags">
+      <TagList tags={data.tags} />
+    </div>
+  )}
+
+  <footer class="reference-card__footer">
+    {data.verificationPending.length > 0 && (
+      <p class="reference-card__verification">
+        Campos pendientes de verificación: {data.verificationPending.join(', ')}.
+      </p>
+    )}
+    {relatedVideos.length > 0 ? (
+      <div class="reference-card__related">
+        <h4>Vídeos relacionados</h4>
+        <ul>
+          {relatedVideos.map((video) => (
+            <li>
+              <a href={video.url}>{video.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <p class="reference-card__pending">Vídeos relacionados pendientes de revisión editorial.</p>
+    )}
+  </footer>
+</article>

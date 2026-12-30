@@ -37,10 +37,33 @@ function isValidDate(value) {
 const audiences = readJson(path.join(root, 'src/content/audiences.json'));
 const groups = readJson(path.join(root, 'src/content/category-groups.json'));
 const categories = readJson(path.join(root, 'src/content/categories.json'));
+const referenceCategories = readJson(path.join(root, 'src/content/reference-categories.json'));
+const references = readJson(path.join(root, 'src/content/references.json'));
 
 const audienceIds = new Set(audiences.map((audience) => audience.id));
 const groupIds = new Set(groups.map((group) => group.id));
 const categoryIds = new Set(categories.map((category) => category.id));
+const referenceCategoryIds = new Set(referenceCategories.map((category) => category.id));
+const allowedReferenceTypes = new Set([
+  'normative',
+  'scientific-article',
+  'technical-report',
+  'institutional-guide',
+  'divulgative',
+]);
+const allowedReferenceIcons = new Set([
+  'institution',
+  'normative',
+  'competences',
+  'wellbeing',
+  'research',
+  'technical',
+  'ethics',
+  'security',
+  'divulgative',
+]);
+const httpsUrlPattern = /^https:\/\/[^\s]+$/;
+const doiPattern = /^10\.\d{4,9}\/\S+$/;
 
 for (const audience of audiences) {
   if (!idPattern.test(audience.id)) errors.push(`Colectivo con id no válido: ${audience.id}`);
@@ -52,6 +75,21 @@ for (const category of categories) {
   if (!idPattern.test(category.id)) errors.push(`Categoría con id no válido: ${category.id}`);
   if (!groupIds.has(category.group)) {
     errors.push(`La categoría ${category.id} referencia un grupo inexistente: ${category.group}`);
+  }
+}
+
+for (const category of referenceCategories) {
+  if (!isNonEmptyString(category.id) || !idPattern.test(category.id)) {
+    errors.push(`Categoría de referencias con id no válido: ${category.id ?? '(sin id)'}`);
+  }
+  if (!isNonEmptyString(category.name)) {
+    errors.push(`Categoría de referencias sin nombre: ${category.id ?? '(sin id)'}`);
+  }
+  if (!isNonEmptyString(category.description)) {
+    errors.push(`Categoría de referencias sin descripción: ${category.id ?? '(sin id)'}`);
+  }
+  if (!allowedReferenceIcons.has(category.icon)) {
+    errors.push(`Categoría de referencias con icono no válido: ${category.id ?? '(sin id)'}`);
   }
 }
 
@@ -206,6 +244,106 @@ for (const file of videoFiles) {
 
 if (videoFiles.length < 30) {
   errors.push(`Se esperaban al menos 30 propuestas editoriales; hay ${videoFiles.length}.`);
+}
+
+const seenReferenceIds = new Set();
+const seenReferenceTitles = new Set();
+const seenReferenceDois = new Set();
+
+for (const entry of references) {
+  const label = `referencia:${entry.id ?? '(sin id)'}`;
+
+  if (!isNonEmptyString(entry.id) || !idPattern.test(entry.id)) {
+    errors.push(`${label}: id ausente o no válido.`);
+  } else if (seenReferenceIds.has(entry.id)) {
+    errors.push(`${label}: id duplicado.`);
+  } else {
+    seenReferenceIds.add(entry.id);
+  }
+
+  if (!isNonEmptyString(entry.title)) {
+    errors.push(`${label}: title ausente.`);
+  } else {
+    const normalizedTitle = entry.title.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (seenReferenceTitles.has(normalizedTitle)) {
+      errors.push(`${label}: título duplicado (${entry.title}).`);
+    }
+    seenReferenceTitles.add(normalizedTitle);
+  }
+
+  if (!isNonEmptyString(entry.citation)) errors.push(`${label}: citation ausente.`);
+  if (!allowedReferenceTypes.has(entry.type)) errors.push(`${label}: type no válido.`);
+  if (!referenceCategoryIds.has(entry.category)) {
+    errors.push(`${label}: categoría inexistente (${entry.category}).`);
+  }
+
+  if (!Array.isArray(entry.authors)) errors.push(`${label}: authors debe ser un array.`);
+  if (!Array.isArray(entry.tags)) errors.push(`${label}: tags debe ser un array.`);
+  if (!Array.isArray(entry.alternativeUrls)) {
+    errors.push(`${label}: alternativeUrls debe ser un array.`);
+  }
+  if (!Array.isArray(entry.relatedVideos)) {
+    errors.push(`${label}: relatedVideos debe ser un array.`);
+  }
+  if (!Array.isArray(entry.relatedParts)) {
+    errors.push(`${label}: relatedParts debe ser un array.`);
+  }
+  if (!Array.isArray(entry.verificationPending)) {
+    errors.push(`${label}: verificationPending debe ser un array.`);
+  }
+
+  if (entry.year !== null && (!Number.isInteger(entry.year) || entry.year < 1000)) {
+    errors.push(`${label}: year debe ser un entero válido o null.`);
+  }
+
+  if (entry.url !== null && !httpsUrlPattern.test(entry.url)) {
+    errors.push(`${label}: url debe ser HTTPS o null.`);
+  }
+
+  if (entry.doi !== null) {
+    if (!doiPattern.test(entry.doi)) {
+      errors.push(`${label}: doi no válido.`);
+    } else if (seenReferenceDois.has(entry.doi)) {
+      errors.push(`${label}: doi duplicado (${entry.doi}).`);
+    } else {
+      seenReferenceDois.add(entry.doi);
+    }
+  }
+
+  for (const link of entry.alternativeUrls ?? []) {
+    if (!isNonEmptyString(link.label) || !httpsUrlPattern.test(link.url ?? '')) {
+      errors.push(`${label}: enlace alternativo no válido.`);
+    }
+  }
+
+  for (const part of entry.relatedParts ?? []) {
+    if (!isNonEmptyString(part.id) || !isNonEmptyString(part.label)) {
+      errors.push(`${label}: parte relacionada sin id o etiqueta.`);
+    }
+    if (part.url !== null && part.url !== undefined && !httpsUrlPattern.test(part.url)) {
+      errors.push(`${label}: URL de parte relacionada no válida.`);
+    }
+  }
+
+  for (const related of entry.relatedVideos ?? []) {
+    if (!videoIds.has(related) && !seenSlugs.has(related)) {
+      errors.push(`${label}: relatedVideos referencia un vídeo inexistente (${related}).`);
+    }
+  }
+
+  if (Array.isArray(entry.relatedParts)) {
+    const partIds = new Set();
+    for (const part of entry.relatedParts) {
+      if (partIds.has(part.id)) {
+        errors.push(`${label}: parte relacionada duplicada (${part.id}).`);
+      }
+      partIds.add(part.id);
+    }
+  }
+}
+
+if (references.length === 0) {
+  errors.push('No hay referencias bibliográficas registradas.');
 }
 
 if (warnings.length > 0) {

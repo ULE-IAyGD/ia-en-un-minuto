@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { audienceSchema, categoryGroupSchema, categorySchema } from './schemas/taxonomy';
+import { referenceCategorySchema, referenceSchema } from './schemas/reference';
 import { videoSchema } from './schemas/video';
 
 const videos = defineCollection({
@@ -23,4 +24,21 @@ const categories = defineCollection({
   schema: categorySchema,
 });
 
-export const collections = { videos, audiences, categoryGroups, categories };
+const referenceCategories = defineCollection({
+  loader: file('./src/content/reference-categories.json'),
+  schema: referenceCategorySchema,
+});
+
+const references = defineCollection({
+  loader: file('./src/content/references.json'),
+  schema: referenceSchema,
+});
+
+export const collections = {
+  videos,
+  audiences,
+  categoryGroups,
+  categories,
+  referenceCategories,
+  references,
+};
